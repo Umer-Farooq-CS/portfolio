@@ -147,12 +147,12 @@ export const PROFILES: readonly ProfileConfig[] = [
       { text: "." },
     ],
     heroSubhead:
-      "I work on high-performance and GPU computing, quantum simulation platforms, and AI pipelines that are checked rather than trusted — a 6× inference speedup taken through five profiled versions to Tensor Cores, and 92% task success where a single-pass baseline managed 52%. Every number here is one I measured.",
+      "I build software where speed and correctness both get checked. That includes MAK Technology's new website and leads API (45 releases, about 1,400 automated tests), a 6× inference speedup taken through five profiled versions to Tensor Cores, and a multi-agent pipeline at 92% task success where a single pass managed 52%.",
     heroSignals: [
       { label: "Compute", detail: "CUDA · MPI", tone: "thermal" },
       { label: "Quantum", detail: "Qiskit · Cirq", tone: "cryo" },
       { label: "Verified AI", detail: "PyTorch · RAG", tone: "neural" },
-      { label: "Platforms", detail: "React · FastAPI", tone: "interface" },
+      { label: "Platforms", detail: "Astro · Hono · React", tone: "interface" },
     ],
     homeChapterOrder: ["bench", "techLogos", "work", "proof", "activity", "about", "talk"],
     skillGroupOrder: [
@@ -167,10 +167,17 @@ export const PROFILES: readonly ProfileConfig[] = [
     projectCardTechLimit: { grid: 3, row: 7 },
     workChapter: {
       title: "Three projects that show the range",
-      lede: "An AI pipeline that had to stop being confidently wrong, a platform that had to be fast and correct across three quantum frameworks, and a control plane that had to run a cluster without an SSH session.",
-      slugs: ["cirq-rag", "qcanvas", "hpc-cluster-platform"],
+      lede: "A company website and lead pipeline I rebuilt and own end to end, an AI pipeline that had to stop being confidently wrong, and a quantum platform that runs the same circuit across three frameworks.",
+      slugs: ["maktechnology-website", "cirq-rag", "qcanvas"],
     },
     headlineMetrics: [
+      {
+        value: "45",
+        label: "Releases in 18 days",
+        note: "company website and leads API",
+        tone: "interface",
+        source: { slug: "maktechnology-website", metricLabel: "Versioned releases" },
+      },
       { value: "6×", label: "Faster inference", baseline: "FP32", note: "FP16 Tensor Cores, MNIST", tone: "thermal" },
       {
         value: "92%",
@@ -180,7 +187,6 @@ export const PROFILES: readonly ProfileConfig[] = [
         tone: "neural",
         source: { slug: "cirq-rag", metricLabel: "Circuit generation success" },
       },
-      { value: "20+", label: "Qubits simulated", note: "hybrid MPI + OpenMP + CUDA", tone: "cryo" },
       { value: "3rd", label: "Huawei ICT finals", note: "national, UniQ team", tone: "award" },
     ],
     detailTemplate: [
@@ -207,12 +213,12 @@ export const PROFILES: readonly ProfileConfig[] = [
       { text: "." },
     ],
     heroSubhead:
-      "I design and automate the infrastructure underneath HPC and AI workloads — zero-touch bare-metal provisioning, hardened Kubernetes bootstrap, GitOps delivery, and Slurm/GPFS scheduling over parallel storage. Enterprise GPU-as-a-Service platforms delivered at MAK Technology: no manual OS installs, all cluster state in Git.",
+      "I design and automate the infrastructure under HPC and AI workloads: zero-touch bare-metal provisioning, hardened Kubernetes, GitOps delivery, and Slurm over parallel storage. At MAK Technology I built these platforms for enterprise GPU-as-a-Service deployments, with no manual OS installs and all cluster state in Git. Now I design them for customers during pre-sales.",
     heroSignals: [
       { label: "Bare metal", detail: "MAAS · Warewulf · IPMI", tone: "systems" },
       { label: "Orchestration", detail: "Kubernetes · ArgoCD", tone: "systems" },
       { label: "Compute", detail: "CUDA · MPI · GPFS", tone: "thermal" },
-      { label: "Platforms", detail: "React · FastAPI", tone: "interface" },
+      { label: "GPU cloud", detail: "MIG · DCGM · Rafay", tone: "neural" },
     ],
     homeChapterOrder: ["bench", "work", "techLogos", "proof", "activity", "about", "talk"],
     skillGroupOrder: [
@@ -257,7 +263,13 @@ export const PROFILES: readonly ProfileConfig[] = [
         tone: "interface",
         source: { slug: "hpc-cluster-platform", metricLabel: "Orchestration surface" },
       },
-      { value: "6×", label: "Faster inference", baseline: "FP32", note: "FP16 Tensor Cores, MNIST", tone: "thermal" },
+      {
+        value: "USD 0/mo",
+        label: "Hosting cost",
+        note: "company website on Cloudflare Workers",
+        tone: "thermal",
+        source: { slug: "maktechnology-website", metricLabel: "Hosting cost" },
+      },
     ],
     detailTemplate: [
       { source: "objective", label: "Infrastructure challenge" },
@@ -272,9 +284,9 @@ export const PROFILES: readonly ProfileConfig[] = [
     id: "presales",
     path: "solutions",
     navLabel: "Solutions",
-    fullLabel: "Pre-Sales Solution Architect",
+    fullLabel: "Solutions & Pre-Sales",
     accent: "neural",
-    selectorBlurb: "Reference architectures, multi-tenant design, technical proposals, SLA models, and customer-facing engineering.",
+    selectorBlurb: "Solution design for AI and HPC buyers: RFP responses, compliance matrices, reference architectures, partner work and SLA models.",
     heroHeadline: [
       { text: "I turn " },
       { text: "requirements", tone: "neural" },
@@ -283,12 +295,12 @@ export const PROFILES: readonly ProfileConfig[] = [
       { text: "." },
     ],
     heroSubhead:
-      "I translate HPC and AI requirements into architectures that survive customer review — multi-tenant GPU cloud reference designs, five-layer tenant isolation models, and the SLA and incident-response frameworks that let a platform be sold with a support commitment. Around 50 architecture diagrams authored for enterprise bids.",
+      "I lead solutions, partner and digital work at MAK Technology. On GPU cluster, GPU cloud, HPC and storage tenders I design the answer, write the compliance matrix and proposal against each clause, and check the vendor quotes before they go out. One bid I led technically went from RFQ to purchase order in 15 days.",
     heroSignals: [
-      { label: "Architecture", detail: "reference designs · RFP", tone: "neural" },
-      { label: "Isolation", detail: "5 layers · multi-tenant", tone: "systems" },
-      { label: "Support model", detail: "P0–P3 · SLA · RCA", tone: "systems" },
-      { label: "Validation", detail: "measured, not claimed", tone: "thermal" },
+      { label: "Bids", detail: "RFP · RFQ · SOW", tone: "neural" },
+      { label: "Compliance", detail: "clause by clause", tone: "systems" },
+      { label: "Architecture", detail: "GPU cloud · HPC · storage", tone: "thermal" },
+      { label: "Partners", detail: "OEM · distributor · ISV", tone: "interface" },
     ],
     homeChapterOrder: ["bench", "proof", "work", "techLogos", "activity", "about", "talk"],
     skillGroupOrder: [
@@ -307,17 +319,32 @@ export const PROFILES: readonly ProfileConfig[] = [
     },
     projectCardTechLimit: { grid: 3, row: 5 },
     workChapter: {
-      title: "Three engagements, architecture through to contract",
-      lede: "A multi-tenant GPU cloud reference architecture, the SLA and incident-response model that lets it be sold with a support commitment, and the HPC platform whose delivery I audited before handover.",
-      slugs: ["gpu-cloud-reference-architecture", "enterprise-sla-framework", "hpc-cluster-platform"],
+      title: "Bids, the engine behind them, and a reference design",
+      lede: "Infrastructure tenders answered clause by clause, the automated proposal engine that builds and checks each package, and a multi-tenant GPU cloud architecture written for enterprise bids.",
+      slugs: ["ai-hpc-bids", "proposal-engine", "gpu-cloud-reference-architecture"],
     },
     headlineMetrics: [
       {
-        value: "~50",
-        label: "Architecture diagrams",
-        note: "plus compliance and RACI, for enterprise bids",
+        value: "15 days",
+        label: "RFQ to purchase order",
+        note: "won bid, government customer in the Gulf",
         tone: "neural",
-        source: { slug: "gpu-cloud-reference-architecture", metricLabel: "Architecture diagrams authored" },
+        source: { slug: "ai-hpc-bids", metricLabel: "Won bid, RFQ to PO" },
+      },
+      {
+        value: "~30 h",
+        label: "100-clause tender response",
+        note: "technical offer and compliance matrix",
+        tone: "thermal",
+        source: { slug: "ai-hpc-bids", metricLabel: "100-clause tender response" },
+      },
+      {
+        value: "0",
+        label: "Not Comply clauses",
+        baseline: "11",
+        note: "GPU-as-a-Service tender, in about 2 days",
+        tone: "systems",
+        source: { slug: "ai-hpc-bids", metricLabel: "Not Comply clauses" },
       },
       {
         value: "5",
@@ -326,14 +353,6 @@ export const PROFILES: readonly ProfileConfig[] = [
         tone: "systems",
         source: { slug: "gpu-cloud-reference-architecture", metricLabel: "Tenant isolation layers" },
       },
-      {
-        value: "15 min",
-        label: "P0 response commitment",
-        note: "named engineer engaged, 24×7",
-        tone: "thermal",
-        source: { slug: "enterprise-sla-framework", metricLabel: "P0 response commitment" },
-      },
-      { value: "3rd", label: "Huawei ICT finals", note: "national, UniQ team", tone: "award" },
     ],
     detailTemplate: [
       { source: "objective", label: "Requirements" },

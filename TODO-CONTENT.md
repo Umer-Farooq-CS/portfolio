@@ -35,6 +35,24 @@ rebuild of 27 Aug 2026, which was further along than the site).
 - [x] **Project counts in copy** — were hardcoded ("All 30 projects", "All
       thirty projects"); now derived from `PROJECTS.length`.
 
+## Step 3, 19 Dec 2026: Solutions, Partner and Digital Lead
+
+Source: `Career Inventory/CAREER-FACTS.md`. Working notes and open questions:
+`profile-refresh-state/portfolio.md` in the parent folder.
+
+- [x] **Experience.** MAK split into two roles, titles and dates as on LinkedIn:
+      Solutions, Partner and Digital Lead (Dec 2026 to present) and HPC & AI
+      Infrastructure Engineer (Jun to Dec 2026). FAST-NUCES role retitled.
+- [x] **Projects.** Four added: `ai-hpc-bids`, `proposal-engine`,
+      `maktechnology-website`, `mak-leads-api`. No customer, partner or price
+      detail (facts file section 8).
+- [x] **Lenses.** Solutions lens renamed "Solutions & Pre-Sales" and leads with
+      the bids and the proposal engine; development leads with the website.
+- [x] **Positioning.** `SITE.role`, tagline, description, summary, route meta,
+      OG card, "Open to conversations" in place of "Open to work".
+- [ ] **CV PDF.** Still out of date. `npm run cv` needs Playwright's Chromium
+      (`npx playwright install chromium`), which was not downloaded.
+
 ## Still open — needs your confirmation
 
 - [ ] **Graduation.** `EDUCATION.period` now reads `Aug 2022 – Jun 2026`, with

@@ -2,31 +2,31 @@
   "$comment": "Per-route title and description. JSON rather than TS because two consumers need it: the pages at runtime (useDocumentMeta) and scripts/prerender-routes.mjs, which stamps it into the built HTML so crawlers and social scrapers see it without running JavaScript. Node cannot import a TS module, and parsing one is fragile — so this is the one shared source.",
   "/": {
     "title": "Umer Farooq",
-    "description": "Umer Farooq builds the infrastructure underneath HPC and AI workloads — bare-metal Kubernetes and HPC platforms, GPU-accelerated systems, and enterprise GPU cloud architectures."
+    "description": "Umer Farooq leads solutions, partner and digital work at MAK Technology: solution design and pre-sales for GPU clusters, GPU cloud, HPC and storage."
   },
   "/development": {
     "title": "HPC & AI Development",
-    "description": "Umer Farooq's work as an HPC and AI developer: CUDA and GPU programming, parallel and distributed computing, quantum simulation, and applied AI."
+    "description": "Umer Farooq's development work: a company website and leads API, CUDA and GPU programming, parallel computing, quantum simulation, and checked AI pipelines."
   },
   "/infrastructure": {
     "title": "HPC & AI Infrastructure",
-    "description": "Umer Farooq's work on HPC and AI infrastructure: zero-touch bare-metal provisioning, hardened Kubernetes, GitOps delivery, and Slurm/GPFS over parallel storage."
+    "description": "Umer Farooq's work on HPC and AI infrastructure: zero-touch bare-metal provisioning, hardened Kubernetes, GitOps delivery, Slurm over parallel storage, and GPU cloud design."
   },
   "/solutions": {
-    "title": "Pre-Sales Solution Architect",
-    "description": "Umer Farooq turns HPC and AI requirements into architectures that survive review: multi-tenant GPU cloud reference designs, RFP responses, and SLA and support models."
+    "title": "Solutions & Pre-Sales",
+    "description": "Umer Farooq on AI and HPC infrastructure bids: clause-by-clause compliance matrices, technical proposals, GPU cloud reference designs, and an automated proposal engine."
   },
   "/about": {
     "title": "About",
-    "description": "Umer Farooq — an HPC and AI infrastructure engineer and solution architect, working across bare-metal platforms, GPU computing, quantum simulation, and applied AI."
+    "description": "Umer Farooq, Solutions, Partner and Digital Lead at MAK Technology: AI and HPC infrastructure pre-sales, partner work, and the platforms and web systems behind them."
   },
   "/services": {
     "title": "Services",
-    "description": "Cluster and GPU platform builds, reference architectures and technical proposals, GPU and parallel performance work, reliable AI pipelines, and architecture review."
+    "description": "RFP responses and reference architectures for AI and HPC infrastructure, cluster and GPU platform builds, architecture review, company websites, and GPU performance work."
   },
   "/projects": {
     "title": "Work",
-    "description": "Thirty-four projects across infrastructure and platform engineering, solution architecture, HPC and GPU acceleration, quantum simulation, AI, and full-stack builds."
+    "description": "Thirty-eight projects across pre-sales and solution architecture, infrastructure and platforms, web, HPC and GPU acceleration, quantum simulation, and AI."
   },
   "/lab": {
     "title": "Lab",
@@ -34,7 +34,7 @@
   },
   "/cv": {
     "title": "CV",
-    "description": "Umer Farooq — CV. HPC and AI infrastructure, GPU computing, and solution architecture. Experience, education, selected projects, skills, and certifications."
+    "description": "Umer Farooq's CV: Solutions, Partner and Digital Lead at MAK Technology. AI and HPC infrastructure, pre-sales, GPU computing, experience, education and projects."
   },
   "/notes": {
     "title": "Notes",

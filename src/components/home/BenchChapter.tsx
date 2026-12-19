@@ -43,7 +43,7 @@ export default function BenchChapter({
             <motion.div {...rise(0)} className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-systems" aria-hidden="true" />
-                <span className="label-mono">Open to work</span>
+                <span className="label-mono">Open to conversations</span>
               </span>
               <span aria-hidden="true" className="h-px w-4 bg-border" />
               <span className="readout text-2xs uppercase tracking-widest text-muted-foreground">

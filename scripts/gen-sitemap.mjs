@@ -7,7 +7,7 @@ import { allRoutes, root } from "./routes.mjs";
 
 // Blank, not just missing: CI passes an unset repository variable as "".
 const SITE_URL = ((process.env.VITE_SITE_URL || "").trim() ||
-  "https://umer-farooq-cs.github.io/portfolio").replace(/\/+$/, "");
+  "https://umerfarooqcs.me").replace(/\/+$/, "");
 
 // Trailing slashes match what Pages serves and what the canonical tags say.
 const today = new Date().toISOString().slice(0, 10);

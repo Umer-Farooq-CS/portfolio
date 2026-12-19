@@ -36,7 +36,7 @@ export const PROFILE_ROUTE_PATHS = ["development", "infrastructure", "solutions"
 export const PROFILE_LABELS = {
   development: "HPC & AI Development",
   infrastructure: "HPC & AI Infrastructure",
-  solutions: "Pre-Sales Solution Architect",
+  solutions: "Solutions & Pre-Sales",
 };
 
 /** Static inner pages that exist per profile — mirrors the nested :profile block in App.tsx. */

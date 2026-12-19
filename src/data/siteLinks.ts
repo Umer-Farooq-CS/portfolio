@@ -2,7 +2,7 @@
 
 export const SITE_LINKS = {
   github: "https://github.com/Umer-Farooq-CS",
-  linkedin: "https://linkedin.com/in/umer-farooq-a0838a2a1",
+  linkedin: "https://linkedin.com/in/umer-farooq-cs",
   email: "mailto:umerfarooqcs0891@gmail.com",
   phone: "tel:+923365522666",
 } as const;

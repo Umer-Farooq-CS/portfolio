@@ -62,25 +62,24 @@ export default function AboutChapter({ index = 4, basePath = "" }: { index?: num
 
           <div>
             <p className="text-lg leading-relaxed text-foreground">
-              I like problems where the answer is a number that has to go down. Most of my work sits
-              between hardware and the thing on top of it — CUDA kernels, MPI ranks, quantum
-              simulators, and the web platforms that make any of it usable by someone who isn't me.
+              I like problems where the answer is a number that has to go down. These days it is
+              usually on a tender: clauses still open, or gaps in a vendor's quote. Before that it was CUDA kernels, MPI ranks and quantum simulators.
             </p>
 
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               I started out shipping full-stack and desktop work as a freelancer, which is where I
-              learned that a fast system nobody can operate is not a finished system. Now I build the
-              performance and the interface together: a simulator with a UI, a pipeline with a
-              validation loop, a benchmark you can actually run.
+              learned that a fast system nobody can operate is not a finished system. Then came GPU
+              and quantum simulation software at FAST-NUCES and HPC platforms at MAK Technology. Now I
+              design those platforms for customers, and I still build the software around them.
             </p>
 
             <div className="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
               <div>
                 <MonoLabel className="text-primary-type">In compute</MonoLabel>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  Parallel and GPU work, quantum circuit simulation, multi-agent AI with real
-                  validation, and the platforms that wrap them. Currently on an open quantum
-                  workbench at FAST-NUCES.
+                  GPU clusters, GPU cloud and HPC platforms, the proposals behind them, and the
+                  software around them. Currently Solutions, Partner and Digital Lead at MAK
+                  Technology.
                 </p>
               </div>
               <div>

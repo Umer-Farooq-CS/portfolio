@@ -16,15 +16,15 @@ import { useActiveProfile } from "@/lib/profile";
 import { accent, type VisualAccent } from "@/lib/accent";
 
 /**
- * `period` for the three entries below that correspond to a role is read from
+ * `period` for the entries below that correspond to a role is read from
  * `EXPERIENCE` (cv.ts) rather than typed again, so a changed employment date
- * can't drift between /about and /cv. Throws if the organisation is renamed
- * there without updating it here — surfaced immediately by any test that
- * renders this page, rather than shipping a silently wrong date.
+ * can't drift between /about and /cv. Looked up by role, because MAK Technology
+ * has two. Throws if the role is renamed there without updating it here, which
+ * any test that renders this page surfaces before a wrong date ships.
  */
-function experiencePeriod(organisation: string): string {
-  const entry = EXPERIENCE.find((item) => item.organisation === organisation);
-  if (!entry) throw new Error(`AboutPage TIMELINE: no EXPERIENCE entry for organisation "${organisation}"`);
+function experiencePeriod(role: string): string {
+  const entry = EXPERIENCE.find((item) => item.role === role);
+  if (!entry) throw new Error(`AboutPage TIMELINE: no EXPERIENCE entry for role "${role}"`);
   return entry.period;
 }
 
@@ -38,15 +38,22 @@ const CURRENT_ROLE = EXPERIENCE[0];
  */
 const TIMELINE = [
   {
-    period: experiencePeriod("MAK Technology"),
-    title: "HPC & infrastructure engineer, MAK Technology",
+    period: experiencePeriod("Solutions, Partner and Digital Lead"),
+    title: "Solutions, Partner and Digital Lead, MAK Technology",
     detail:
-      "Dubai. Bare-metal Kubernetes and HPC platforms for enterprise GPU-as-a-Service, and the reference architectures and support models behind the bids for them.",
+      "Pre-sales and solution design for AI and HPC infrastructure, partner work, and the company website, which I rebuilt along with its leads API. I report to the CEO.",
+    tone: "neural",
+  },
+  {
+    period: experiencePeriod("HPC & AI Infrastructure Engineer"),
+    title: "HPC & AI Infrastructure Engineer, MAK Technology",
+    detail:
+      "Bare-metal Kubernetes and HPC platforms for enterprise GPU-as-a-Service. From August, the bids for them as well: reference architectures, compliance matrices, and an automated proposal engine.",
     tone: "systems",
   },
   {
-    period: experiencePeriod("Open Quantum Workbench, FAST-NUCES"),
-    title: "HPC & quantum software engineer, Open Quantum Workbench",
+    period: experiencePeriod("HPC & Quantum Software Engineer"),
+    title: "HPC & Quantum Software Engineer, Open Quantum Workbench",
     detail:
       "FAST-NUCES. The simulation interface and the compute services behind it, plus the GPU and distributed simulation work.",
     tone: "cryo",
@@ -64,16 +71,16 @@ const TIMELINE = [
     tone: "neural",
   },
   {
-    period: experiencePeriod("NaSCon'25, FAST-NUCES"),
+    period: experiencePeriod("Core Team Member, PR and Marketing"),
     title: "NaSCon'25, PR and marketing",
     detail: "Core team. Partner outreach and campaigns for a national tech event.",
     tone: "interface",
   },
   {
-    period: experiencePeriod("Fiverr"),
-    title: "Freelance developer, Fiverr",
+    period: experiencePeriod("Freelance Developer, Level 2 Seller"),
+    title: "Freelance Developer, Fiverr",
     detail:
-      "Level 2 seller — the top tier. 100+ projects completed at 98% client satisfaction and 80% repeat custom, including 30+ full-stack MERN and .NET applications.",
+      "Level 2 seller. 100+ projects completed at 98% client satisfaction and 80% repeat customers, including 30+ full-stack MERN and .NET applications.",
     tone: "interface",
   },
   {
@@ -84,10 +91,11 @@ const TIMELINE = [
   },
 ];
 
-const LOOKING_FOR = [
-  "Infrastructure and platform engineering",
-  "Solution architecture and technical pre-sales",
-  "HPC, GPU and AI systems work",
+const TALK_ABOUT = [
+  "AI and HPC infrastructure bids",
+  "GPU cloud and HPC platform design",
+  "Technology partnerships",
+  "Company websites you own and can run",
 ];
 
 const QUICK_LINKS: { label: string; href: string; icon: typeof Github; tone: VisualAccent }[] = [
@@ -120,7 +128,7 @@ export default function AboutPage() {
               Umer <AccentText tone="systems">Farooq</AccentText>
             </>
           }
-          lede="HPC and AI infrastructure engineer and solution architect. Bare-metal Kubernetes and HPC platforms, GPU-accelerated computing, quantum simulation, and the architectures behind enterprise GPU cloud bids — with a preference for problems where success is a measurable number."
+          lede="Solutions, Partner and Digital Lead at MAK Technology. I work on AI and HPC infrastructure from the customer's first requirement through to the platform, and I build the software around it, from cluster control planes to the company website."
           as="h1"
           tone="systems"
         />
@@ -142,9 +150,9 @@ export default function AboutPage() {
               <div>
                 <dt className="label-mono">Availability</dt>
                 <dd className="mt-1 text-sm text-foreground">
-                  Open to work
+                  Open to conversations
                   <span className="mt-0.5 block text-xs text-muted-foreground">
-                    Remote, or on site with the right engagement
+                    Customers, partners and engineers
                   </span>
                 </dd>
               </div>
@@ -153,7 +161,7 @@ export default function AboutPage() {
                 <dd className="mt-1 text-sm text-foreground">
                   {CURRENT_ROLE.role}
                   <span className="mt-0.5 block text-xs text-muted-foreground">
-                    {CURRENT_ROLE.organisation} — {CURRENT_ROLE.location}
+                    {CURRENT_ROLE.organisation} · {CURRENT_ROLE.location}
                   </span>
                 </dd>
               </div>
@@ -200,12 +208,12 @@ export default function AboutPage() {
               <p className="mt-4 text-lg leading-relaxed text-foreground">{PROFESSIONAL_SUMMARY}</p>
             </motion.section>
 
-            <motion.section {...rise(0.08)} aria-labelledby="looking" className="mt-12">
-              <h2 id="looking" className="label-mono text-systems-type">
-                Looking for
+            <motion.section {...rise(0.08)} aria-labelledby="talk-about" className="mt-12">
+              <h2 id="talk-about" className="label-mono text-systems-type">
+                Talk to me about
               </h2>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {LOOKING_FOR.map((item) => (
+                {TALK_ABOUT.map((item) => (
                   <li key={item}>
                     <span className="inline-block rounded-md border border-systems/30 bg-systems/5 px-2.5 py-1 font-mono text-2xs uppercase tracking-widest text-systems-type">
                       {item}

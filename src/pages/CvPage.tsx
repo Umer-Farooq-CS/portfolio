@@ -124,7 +124,7 @@ export default function CvPage() {
           </div>
           <p className="no-print mt-3 text-xs text-muted-foreground">
             The PDF is printed from this page, so the two can&apos;t drift apart. If the download is
-            missing, use the print button — it produces the same document.
+            missing, use the print button, which produces the same document.
           </p>
 
           <div className="cv-masthead cv-entry mt-10 border-t border-interface/30 pt-8">
@@ -241,8 +241,8 @@ export default function CvPage() {
             </ul>
             <div className="mt-6 border-t border-border pt-4">
               <p className="text-sm text-muted-foreground">
-                {overflow} further projects — compilers, distributed hash tables, desktop
-                applications, and games — are listed in full on the work page.
+                {overflow} further projects, including compilers, distributed hash tables, desktop
+                applications and games, are listed in full on the work page.
               </p>
               <div className="mt-2.5">
                 <TextAction to={`${basePath}/projects`} tone="interface">All {PROJECTS.length} projects</TextAction>

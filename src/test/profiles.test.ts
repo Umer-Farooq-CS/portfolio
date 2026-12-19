@@ -17,7 +17,7 @@ const ROUTE_PROFILE_PATHS = ["development", "infrastructure", "solutions"];
 const ROUTE_PROFILE_LABELS: Record<string, string> = {
   development: "HPC & AI Development",
   infrastructure: "HPC & AI Infrastructure",
-  solutions: "Pre-Sales Solution Architect",
+  solutions: "Solutions & Pre-Sales",
 };
 
 describe("profile configuration", () => {

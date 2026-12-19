@@ -3,11 +3,11 @@ import { ROUTE_META_PATHS, routeMeta } from "@/data/routeMeta";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/lib/site";
 
-// Mirrors SUFFIX in scripts/prerender-routes.mjs, which stamps "<title> — <role>"
+// Mirrors SUFFIX in scripts/prerender-routes.mjs, which stamps "Umer Farooq | <role>"
 // into every prerendered page and cannot import this TS module. It drifted once:
 // SITE.role was updated everywhere else and the prerendered <title> kept the old
 // wording, which is invisible in dev and only ships in the built HTML.
-const PRERENDER_TITLE_SUFFIX = "HPC & AI infrastructure engineer, and solution architect";
+const PRERENDER_TITLE_SUFFIX = "Solutions, Partner and Digital Lead, AI and HPC infrastructure";
 
 /**
  * route-meta.json is read by two consumers — useDocumentMeta at runtime and

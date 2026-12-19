@@ -52,7 +52,7 @@ describe("homepage", () => {
     // No personal location anywhere on the page — the status readout is UTC and
     // the availability signal stands in for a home city.
     expect(screen.queryAllByText(/Islamabad/)).toHaveLength(0);
-    expect(screen.getAllByText(/Open to work/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Open to conversations/i).length).toBeGreaterThan(0);
   });
 
   it("sets the homepage document title", () => {

@@ -2,259 +2,283 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://umerfarooqcs.me/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/about/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/services/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/lab/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/cv/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://umerfarooqcs.me/projects/ai-hpc-bids/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://umerfarooqcs.me/projects/proposal-engine/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://umerfarooqcs.me/projects/maktechnology-website/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://umerfarooqcs.me/projects/mak-leads-api/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://umerfarooqcs.me/projects/hpc-cluster-platform/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/k8s-bare-metal-automation/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/gpu-cloud-reference-architecture/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/enterprise-sla-framework/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/qcanvas/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/cirq-rag/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/q-tensor/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/mnist-gpu/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/canny-edge-detector/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/rnn-text-generation/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/parallel-graph-text/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/pixelrnn-cifar10/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/cnn-cifar10/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/cifar10-suite/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/waste-detection-taco/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/financial-sentiment-rag/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/multimodal-rag-pdf/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/semantic-product-search/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/english-urdu-mbart/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/dit-diffusion/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/cyclegan-face-sketch/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/california-housing-regression/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/compiler-iu/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/ll1-parser/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/ring-dht-ipfs/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/doodle-dash/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/asco-services-api/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/harmoniq/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/dj-web-app/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/student-management-system/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/torrent-management-system/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/dotnet-desktop-apps/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/pacman-ghost-ai/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/projects/2d-game-suite/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/development/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/infrastructure/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://umerfarooqcs.me/solutions/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

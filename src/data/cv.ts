@@ -6,7 +6,8 @@
 // history, coursework as data, awards, spoken languages, and which projects the
 // CV puts forward.
 //
-// Source: master_detailed_cv.tex at the repo root.
+// Sources: master_detailed_cv.tex at the repo root, and Career Inventory/
+// CAREER-FACTS.md for roles and dates from Jun 2026 (titles follow LinkedIn).
 
 import { z } from "zod";
 import { EDUCATION } from "./profile";
@@ -39,16 +40,54 @@ export function getExperiencePoints(item: ExperienceItem, profileId: ProfileId):
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: "HPC & infrastructure engineer",
+    role: "Solutions, Partner and Digital Lead",
     organisation: "MAK Technology",
     location: "Dubai, United Arab Emirates",
-    period: "Jun 2026 – present",
+    period: "Dec 2026 – present",
     points: [
-      "Design and automate bare-metal Kubernetes and HPC platforms for enterprise GPU-as-a-Service deployments — zero-touch provisioning, hardened cluster bootstrap, GitOps delivery, and Slurm/GPFS scheduling over parallel storage.",
+      "Lead the company's Solutions, Partner and Digital unit, reporting to the CEO: pre-sales and solution design for AI and HPC infrastructure, partner work, and the company website.",
+      "Own maktechnology.com end to end. Rebuilt it as a 17-page static Astro site with 45 versioned releases and about 1,400 automated tests, moved hosting to company-owned Cloudflare Workers at USD 0 a month, and moved both company domains to new DNS with no downtime. Public launch is planned for the end of December 2026.",
+      "Built the leads API behind the site's forms on Cloudflare Workers and D1. Each lead is saved before the visitor gets a response and emailed afterwards, with leased retries so none is lost or sent twice, at 0.39 ms of CPU per lead.",
+      "Wrote the company's house standard for proposals, quotations, diagrams and decks, with generator-built templates and seven generators.",
+      "Built the partner section of the new website, and re-cut the company profile for each partner meeting (18 versions for 6 recipients) with a generator chain that exports native PowerPoint.",
+    ],
+    technologies: [
+      "Astro",
+      "TypeScript",
+      "Hono",
+      "Cloudflare Workers",
+      "D1",
+      "Microsoft Graph",
+      "GitLab CI",
+      "Playwright",
+      "Microsoft 365",
+      "Entra ID",
+      "Python",
+    ],
+    lensEmphasis: {
+      // Pre-sales leads with the unit and the partner work; development with
+      // what was built; infrastructure with hosting and the API runtime.
+      // Development is the default lens and the one the CV PDF prints, so it
+      // keeps every point.
+      presales: [0, 4, 3, 1],
+      development: [1, 2, 0, 3, 4],
+      infrastructure: [0, 1, 2],
+    },
+  },
+  {
+    role: "HPC & AI Infrastructure Engineer",
+    organisation: "MAK Technology",
+    location: "Dubai, United Arab Emirates",
+    period: "Jun – Dec 2026",
+    points: [
+      "Designed and automated bare-metal Kubernetes and HPC platforms for enterprise GPU-as-a-Service deployments: no manual OS install steps, all cluster and add-on state declared in Git, and five day-2 runbooks shipped as automation.",
       "Built the control plane that replaced manual SSH and ad-hoc playbooks on a production HPC cluster: 15 orchestrated tasks over four host tiers, with live log streaming and OIDC-gated RBAC.",
-      "Ran a nine-part security and performance audit of a delivered platform and remediated every critical finding before handover — 5 critical and 1 high closed out of 20 tracked.",
-      "Author enterprise reference architectures and RFP-grade technical proposals for multi-tenant GPU cloud bids, including a five-layer tenant isolation model and around 50 architecture diagrams.",
-      "Design the support operating models behind those platforms — severity classification, response and restore commitments, escalation ladders, and the RCA loop that feeds fixes back into runbooks and monitoring.",
+      "Ran a nine-part security and performance audit of a delivered platform and closed 5 critical and 1 high finding, out of 20 tracked, before handover.",
+      "Technical lead on a GPU workstation and switching supply bid for a government customer in the Gulf, which went from RFQ to purchase order in 15 days. Before the order, caught an optics form-factor mismatch, a cable drawing more power than its port allows, and fabricated third-party datasheets.",
+      "Wrote the technical offer and a 100-clause compliance matrix for a two-site storage and backup tender in about 30 hours, finishing at 70 Comply, 10 Partially Comply and 0 Not Comply.",
+      "Built a proposal engine that turns an RFP into one consistent package of documents, workbooks, diagrams and decks: 21 agent skills, 32 Python tools and checks in GitLab CI, with 558 commits as sole committer.",
+      "Authored GPU cloud reference architectures with a five-layer tenant isolation model and about 50 architecture diagrams, plus the SLA and incident-response model behind them.",
+      "Wrote an internal operations handbook for the Rafay GPU cloud platform: 14 documents and 6 hands-on labs.",
     ],
     technologies: [
       "Kubernetes",
@@ -65,15 +104,15 @@ export const EXPERIENCE: ExperienceItem[] = [
       "FastAPI",
     ],
     lensEmphasis: {
-      // Infrastructure leads with the platforms; pre-sales leads with the
-      // architecture and support model; development leads with what was built.
-      infrastructure: [0, 1, 2],
-      presales: [3, 4, 0],
-      development: [1, 2, 0],
+      // Infrastructure leads with the platforms; pre-sales with the bids and
+      // the architecture; development with what was built.
+      infrastructure: [0, 1, 2, 7, 6],
+      presales: [3, 4, 5, 6],
+      development: [5, 1, 0, 2, 3, 4, 6, 7],
     },
   },
   {
-    role: "HPC & quantum software engineer",
+    role: "HPC & Quantum Software Engineer",
     organisation: "Open Quantum Workbench, FAST-NUCES",
     location: "Islamabad, Pakistan",
     period: "Sep 2025 – Aug 2026",
@@ -82,6 +121,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Put Qiskit, Cirq, and PennyLane behind one interface, with OpenQASM 3.0 as the exchange format between them, and scheduled the simulation jobs on Kubernetes.",
       "Turned requirements from the group's researchers into APIs and UI that kept the physics legible.",
       "Built the GPU-accelerated and distributed side: hybrid MPI+OpenMP tensor-network simulation with CUDA contractions, for circuits past 20 qubits.",
+      "Built the Cirq multi-agent RAG code assistant: 92% task success against a 52% single-pass baseline, and a 33% reduction in gate depth.",
     ],
     technologies: [
       "Python",
@@ -97,20 +137,20 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     lensEmphasis: {
       infrastructure: [1, 3, 0],
-      presales: [2, 1, 0],
-      development: [3, 0, 1],
+      presales: [2, 1, 4],
+      development: [3, 4, 0, 1],
     },
   },
   {
-    role: "Freelance developer — Level 2 seller",
+    role: "Freelance Developer, Level 2 Seller",
     organisation: "Fiverr",
     location: "Remote",
     period: "Aug 2023 – Aug 2024",
     points: [
       "Delivered 30+ full-stack applications on the MERN stack and .NET, reaching roughly 500 end users.",
-      "Wrote 2D games in C++ with SFML and SDL2 — custom physics, collision detection, and a rendering path 30% faster than the first working version.",
+      "Wrote 2D games in C++ with SFML and SDL2, with custom physics, collision detection, and a rendering path 30% faster than the first working version.",
       "Built desktop line-of-business applications in C# and Java over PostgreSQL and MySQL, MVC throughout, sized for 100+ concurrent users.",
-      "Closed 100+ projects at 98% client satisfaction and 80% repeat custom, delivering about 20% ahead of the agreed date.",
+      "Closed 100+ projects at 98% client satisfaction and 80% repeat customers, delivering about 20% ahead of the agreed date.",
     ],
     technologies: [
       "React",
@@ -130,7 +170,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
   },
   {
-    role: "Core team member — PR and marketing",
+    role: "Core Team Member, PR and Marketing",
     organisation: "NaSCon'25, FAST-NUCES",
     location: "Islamabad, Pakistan",
     period: "Feb – May 2025",
@@ -140,7 +180,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
-    role: "Officer — communications and outreach",
+    role: "Officer, Communications and Outreach",
     organisation: "NaSCon'25, FAST-NUCES",
     location: "Islamabad, Pakistan",
     period: "Feb – May 2025",
@@ -162,6 +202,9 @@ export const COURSEWORK: string[] = [
   "Computer Networks",
   "Artificial Intelligence",
   "Machine Learning",
+  "Big Data",
+  "Generative AI",
+  "Deep Learning for Perception",
 ];
 
 /**
@@ -181,7 +224,7 @@ export interface AwardItem {
 export const AWARDS: AwardItem[] = [
   {
     year: "2025",
-    title: "3rd prize — Huawei ICT Competition, national finals",
+    title: "3rd prize, Huawei ICT Competition national finals",
     detail: "With the UniQ team, for QCanvas.",
   },
   {
@@ -208,20 +251,20 @@ export const LANGUAGES: LanguageItem[] = [
 ];
 
 /**
- * The eight the CV puts forward: the four delivered infrastructure and
- * architecture engagements first, then the technical work with measured results
- * behind them. The rest stay on /projects — a CV that lists every project is a
- * list, not an argument.
+ * The eight the CV puts forward: the current pre-sales and digital work first,
+ * then the delivered infrastructure and architecture engagements, then the
+ * research with measured results behind it. The rest stay on /projects, because
+ * a CV that lists every project is a list, not an argument.
  */
 export const CV_PROJECT_SLUGS: string[] = [
+  "ai-hpc-bids",
+  "proposal-engine",
+  "maktechnology-website",
   "hpc-cluster-platform",
   "k8s-bare-metal-automation",
   "gpu-cloud-reference-architecture",
-  "enterprise-sla-framework",
   "cirq-rag",
   "qcanvas",
-  "q-tensor",
-  "mnist-gpu",
 ];
 
 /** Resolved against projects.ts, so a renamed slug drops out instead of 404-ing. */

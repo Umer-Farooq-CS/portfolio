@@ -47,7 +47,7 @@ export default function ProjectDetailPage() {
   useDocumentMeta({
     title: project ? project.title : "Project not found",
     path: project ? `/projects/${project.slug}` : "/projects",
-    description: project ? `${project.subtitle} — ${project.description[0]}` : undefined,
+    description: project ? `${project.subtitle}. ${project.description[0]}` : undefined,
     type: "article",
     noIndex: !project,
   });

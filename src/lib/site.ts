@@ -4,21 +4,21 @@
 export const SITE = {
   name: "Umer Farooq",
   /** Short role line used in titles and structured data. */
-  role: "HPC & AI infrastructure engineer, and solution architect",
+  role: "Solutions, Partner and Digital Lead, AI and HPC infrastructure",
   /**
    * One line for the landing hero. Shorter than `description`, which has to
    * carry keywords for search; this only has to be true and land in a breath.
    */
   tagline:
-    "I build the systems underneath AI and HPC workloads: the clusters they run on, the GPU kernels that make them fast, and the architectures behind both.",
+    "I design AI and HPC infrastructure for customers, write the proposals behind it, and build the software around it, from cluster control planes to a company website.",
   description:
-    "Umer Farooq builds the infrastructure underneath HPC and AI workloads — bare-metal Kubernetes and HPC platforms, GPU-accelerated systems, and the reference architectures behind enterprise GPU cloud bids.",
+    "Umer Farooq leads solutions, partner and digital work at MAK Technology: solution design and pre-sales for GPU clusters, GPU cloud, HPC and storage, and the software around them.",
   /** Deploy target. Override with VITE_SITE_URL for a custom domain. */
   // `||`, not `??`: CI passes an unset repository variable as an empty string,
   // which would otherwise make every canonical URL and JSON-LD id relative.
   url:
     ((import.meta.env.VITE_SITE_URL as string | undefined) || "").trim() ||
-    "https://umer-farooq-cs.github.io/portfolio",
+    "https://umerfarooqcs.me",
   locale: "en",
   /* The status clock reads UTC rather than a home city: the work is remote and
      international, and where the author sits is not a fact the site trades on.

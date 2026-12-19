@@ -18,6 +18,8 @@ const RELATED_PROJECT_SLUGS: Record<string, string[]> = {
   "full-stack": ["qcanvas", "harmoniq"],
   "cluster-platform": ["hpc-cluster-platform", "k8s-bare-metal-automation"],
   "gpu-cloud-design": ["gpu-cloud-reference-architecture", "enterprise-sla-framework"],
+  "rfp-response": ["ai-hpc-bids", "proposal-engine"],
+  "company-website": ["maktechnology-website", "mak-leads-api"],
   review: ["hpc-cluster-platform", "gpu-cloud-reference-architecture"],
 };
 
@@ -48,7 +50,7 @@ export default function ServicesPage() {
               Start from the <AccentText tone="systems">problem</AccentText>, not the toolchain
             </>
           }
-          lede="Eight things people usually need. Open one to see the approach, the concrete deliverables, and relevant project evidence before starting a conversation."
+          lede="Ten things people usually need. Open one to see the approach, what you get back, and the project work behind it before starting a conversation."
           as="h1"
           tone="systems"
         />
@@ -161,8 +163,8 @@ export default function ServicesPage() {
         </ul>
 
         <p className="mt-10 max-w-2xl text-sm text-muted-foreground">
-          Not on the list? The pattern is the same either way — tell me what the system does and
-          where it hurts, and I&apos;ll tell you honestly whether I&apos;m the right person for it.
+          Not on the list? Tell me what the system does and where it hurts, and I&apos;ll tell you
+          honestly whether I&apos;m the right person for it.
         </p>
       </div>
     </div>

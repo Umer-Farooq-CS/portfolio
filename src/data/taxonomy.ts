@@ -18,7 +18,7 @@ export const DOMAINS = [
   {
     id: "hpc",
     label: "HPC & GPU",
-    blurb: "Parallel and accelerated computing — CUDA, MPI, OpenMP, pthreads, profiling.",
+    blurb: "Parallel and accelerated computing: CUDA, MPI, OpenMP, pthreads, profiling.",
     accent: "thermal",
   },
   {

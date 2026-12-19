@@ -22,7 +22,7 @@ const dist = resolve(root, "dist");
 const shellPath = join(dist, "index.html");
 
 const SITE_URL = ((process.env.VITE_SITE_URL || "").trim() ||
-  "https://umer-farooq-cs.github.io/portfolio").replace(/\/+$/, "");
+  "https://umerfarooqcs.me").replace(/\/+$/, "");
 
 let shell;
 try {
@@ -37,7 +37,7 @@ const routeMeta = JSON.parse(await readFile(resolve(root, "src/data/route-meta.j
 /**
  * Project titles and descriptions come from the data file, the same place the
  * pages read them — and composed the way ProjectDetailPage composes them
- * ("subtitle — first description bullet"), so the prerendered head and the
+ * ("subtitle. first description bullet"), so the prerendered head and the
  * runtime head say the same thing rather than one being a truncated version.
  *
  * Parsed per entry rather than with one pattern, because the fields between
@@ -55,7 +55,7 @@ async function projectMeta() {
     if (!title || !subtitle) continue;
     meta.set(slug, {
       title,
-      description: firstBullet ? `${subtitle} — ${firstBullet}` : subtitle,
+      description: firstBullet ? `${subtitle}. ${firstBullet}` : subtitle,
     });
   }
   return meta;
@@ -74,7 +74,7 @@ const escape = (value) =>
  * here and asserted equal in src/test/route-meta.test.ts — this string went
  * stale once already while every other copy of the role was updated.
  */
-const SUFFIX = "HPC & AI infrastructure engineer, and solution architect";
+const SUFFIX = "Solutions, Partner and Digital Lead, AI and HPC infrastructure";
 
 /**
  * Replaces a whole <meta> element, whatever its attribute layout.
@@ -96,7 +96,7 @@ function setMeta(html, attr, name, content) {
 /** Rewrites the head so this file describes its own route, not the homepage. */
 function withMeta(html, { path, title, description }) {
   const canonical = `${SITE_URL}${path === "/" ? "/" : `${path}/`}`;
-  const fullTitle = path === "/" ? `Umer Farooq — ${SUFFIX}` : `${title} — Umer Farooq`;
+  const fullTitle = path === "/" ? `Umer Farooq | ${SUFFIX}` : `${title} · Umer Farooq`;
 
   let out = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(fullTitle)}</title>`);
 
@@ -165,7 +165,7 @@ for (const route of routes) {
   }
 
   const { meta, canonicalPath, prefixLabel } = resolved;
-  const title = prefixLabel ? `${prefixLabel} — ${meta.title}` : meta.title;
+  const title = prefixLabel ? `${prefixLabel} · ${meta.title}` : meta.title;
   const html = withMeta(shell, { path: canonicalPath, title, description: meta.description });
   const target = route.path === "/" ? shellPath : join(dist, route.path, "index.html");
   await mkdir(dirname(target), { recursive: true });
@@ -179,7 +179,7 @@ await writeFile(join(dist, "404.html"), withMeta(shell, {
   path: "/",
   title: "Page not found",
   description: routeMeta["/"].description,
-}).replace(/<title>[^<]*<\/title>/, "<title>Page not found — Umer Farooq</title>"), "utf8");
+}).replace(/<title>[^<]*<\/title>/, "<title>Page not found · Umer Farooq</title>"), "utf8");
 
 console.log(
   `prerendered ${written} routes with their own title, description and canonical`,

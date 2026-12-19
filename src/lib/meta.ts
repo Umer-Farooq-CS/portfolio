@@ -47,7 +47,7 @@ export function useDocumentMeta({
   noIndex = false,
 }: PageMeta): void {
   useEffect(() => {
-    const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.role}` : `${title} · ${SITE.name}`;
+    const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.role}` : `${title} · ${SITE.name}`;
     const canonical = absoluteUrl(path);
     const cardImage = image ? (image.startsWith("http") ? image : absoluteUrl(image)) : absoluteUrl(SITE.ogImage);
 

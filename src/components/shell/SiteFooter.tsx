@@ -141,7 +141,7 @@ export default function SiteFooter() {
                 aria-hidden="true"
               />
               <dt className="sr-only">Availability</dt>
-              <dd className="label-mono text-systems-type">Open to work</dd>
+              <dd className="label-mono text-systems-type">Open to conversations</dd>
             </div>
           </dl>
         </div>

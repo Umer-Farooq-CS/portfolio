@@ -66,6 +66,350 @@ export interface ProjectItem {
 }
 
 export const PROJECTS: ProjectItem[] = [
+  // --- Solutions, partner and digital (MAK Technology, Aug to Dec 2026) -----
+  // Source: Career Inventory/CAREER-FACTS.md, sections 3.1 and 4a. Customers,
+  // partners, prices, capacity figures and internal hostnames never appear here
+  // (facts file section 8). Every number below is labelled Verified or Derived
+  // there unless the note says otherwise.
+  {
+    slug: "ai-hpc-bids",
+    title: "Pre-Sales for AI and HPC Infrastructure Bids",
+    subtitle:
+      "Technical lead on tenders for GPU workstations, GPU cloud, HPC clusters and storage across the Gulf, Central Asia and East Africa",
+    category: "Solution Architecture & Technical Pre-Sales",
+    domains: ["architecture", "infra", "hpc"],
+    period: "Aug – Dec 2026",
+    featured: true,
+    confidentiality:
+      "Pre-sales work at MAK Technology. Customers, partners, prices and capacity figures are withheld, so each engagement is described by type only.",
+    tagline: "Read every clause, then answer it",
+    description: [
+      "Technical lead on an NVIDIA GB300 workstation and switching supply bid for a government customer in the Gulf, with MAK as prime. It went from RFQ to purchase order in 15 days. Across 4 reviews of the quotations (67 findings), I caught an optics form-factor mismatch (QSFP112 against QSFP-DD) and a cable drawing more power than its port allows, and exposed fabricated third-party datasheets, all before the order was placed.",
+      "For a UAE public university's two-site storage and backup tender, I wrote the technical offer and a 100-clause compliance matrix in about 30 hours: 70 Comply, 10 Partially Comply, 0 Not Comply and 3 declared deviations. I also found 4 compliance-critical gaps in the OEM's quote before submission.",
+      "For a Middle East mobile operator's GPU-as-a-Service tender, the full package took 3 days. Not Comply clauses went from 11 to 0 in about 2 days, and the technical proposal went from 29,803 words to 10,991.",
+      "For an East African national university's HPC cluster, I wrote a 50-page technical proposal and SOW covering 133 clauses and cut the delivery programme from 12 weeks to 6.",
+      "Wrote an 8-page validation playbook that maps each scope item of a customer-installed NVIDIA AI Enterprise stack to NVIDIA's own verification method, with pass criteria.",
+      "For a Central Asian NPU inference data centre, transcribed 392 clauses from an image-only RFQ into a 361-row crosswalk, flagged a licence risk, and recommended Red Hat OpenShift AI, which was accepted.",
+      "Reviewed senior colleagues' proposals, quotations, sizing documents and decks more than 20 times in a structured format (flag, explain, propose), and wrote 18 vendor evaluations with a stated verdict.",
+    ],
+    technologies: [
+      "Compliance Matrices",
+      "Solution Architecture",
+      "NVIDIA GB300",
+      "NVIDIA AI Enterprise",
+      "Red Hat OpenShift AI",
+      "InfiniBand",
+      "RoCEv2",
+      "Slurm",
+      "Storage & Backup",
+    ],
+    objective:
+      "Infrastructure tenders are long and specific. One missed clause or one wrong optic can lose the bid, or break the delivery after it is won. Each response had to answer the customer's actual requirement line by line and agree with the quotation behind it.",
+    strategy: [
+      "Built the compliance matrix from the RFP first, so the proposal answers the requirement instead of the last bid's template",
+      "Checked vendor quotations against the requirement before submission: optics form factors, port power, licensing and scope",
+      "Declared deviations openly instead of folding them into a Comply",
+      "Removed items the customer had not asked for, at least 20 of them on one proposal",
+      "Gave go/no-go recommendations on tenders where MAK would be a subcontractor, and kept the bid tightly bounded when the answer was go",
+    ],
+    metrics: [
+      {
+        label: "Won bid, RFQ to PO",
+        value: "15 days",
+        note: "GPU workstation and switching supply for a government customer in the Gulf.",
+      },
+      {
+        label: "100-clause tender response",
+        value: "~30 h",
+        note: "Technical offer and compliance matrix: 70 Comply, 10 Partially Comply, 0 Not Comply.",
+      },
+      {
+        label: "Not Comply clauses",
+        value: "0",
+        baseline: "11",
+        note: "GPU-as-a-Service tender, closed in about 2 days.",
+      },
+      {
+        label: "Delivery programme",
+        value: "6 weeks",
+        baseline: "12 weeks",
+        note: "HPC cluster proposal for an East African national university.",
+      },
+    ],
+    lenses: {
+      presales: {
+        summary:
+          "Tenders for GPU workstations, GPU cloud, HPC and storage, answered clause by clause. One went from RFQ to purchase order in 15 days; another got a 100-clause compliance matrix in about 30 hours.",
+        techFocus: ["Solution Architecture", "Compliance Matrices", "NVIDIA AI Enterprise", "Red Hat OpenShift AI"],
+        metricFocus: ["Won bid, RFQ to PO", "100-clause tender response", "Not Comply clauses", "Delivery programme"],
+      },
+      infrastructure: {
+        summary:
+          "The hardware and platform checks behind each bid: optics form factors, port power, storage replication and encryption, and a validation playbook for an NVIDIA AI Enterprise stack.",
+        techFocus: ["NVIDIA GB300", "NVIDIA AI Enterprise", "InfiniBand", "RoCEv2", "Slurm"],
+        metricFocus: ["Won bid, RFQ to PO", "Delivery programme"],
+      },
+    },
+  },
+  {
+    slug: "proposal-engine",
+    title: "Proposal Automation Engine",
+    subtitle:
+      "Turns a customer's RFP into one consistent proposal package, with each claim traced to a requirement and checked by code before it is sent",
+    category: "Solution Architecture & Technical Pre-Sales",
+    domains: ["architecture", "ai"],
+    period: "Aug – Dec 2026",
+    featured: true,
+    confidentiality:
+      "Built at MAK Technology. Internal system: customer names, bid documents and commercial figures are withheld.",
+    tagline: "Bids built from the requirement, checked before they ship",
+    description: [
+      "An internal system I designed and built for AI and HPC infrastructure bids. From an RFP it produces the technical proposal, compliance matrix, workbooks, diagrams and decks as one linked package.",
+      "Each fact has one home, and a Markdown link graph connects the documents to it, so a changed figure shows exactly which files are now stale.",
+      "21 agent skills cover the bid lifecycle, with a human decision at every scope gate. Three of them orchestrate the others.",
+      "32 Python tools (8,135 lines) generate and check Word, Excel and slide files: leak sweeps, version checks, section-level reading, a costing model with integrity checks, and a deck quality gate.",
+      "GitLab CI runs a blocking link-graph check, a sweep of every client-visible document and secret detection. An editor hook runs the same checks after every agent edit.",
+      "It supported live bids from September to December 2026, and one of them was won.",
+      "I am the sole committer, with 558 commits between August and December 2026.",
+    ],
+    technologies: [
+      "Python",
+      "python-docx",
+      "openpyxl",
+      "python-pptx",
+      "Playwright",
+      "draw.io",
+      "GitLab CI",
+    ],
+    objective:
+      "Proposals for GPU clusters and GPU cloud platforms run to many linked documents. They were built by copying the last bid, so they inherited its scope, contradicted themselves when a figure changed, and sometimes carried internal detail out to the customer.",
+    strategy: [
+      "Made the current RFP the top rule, above every template and precedent, so a bid cannot inherit the last customer's scope",
+      "Gave every fact one home and linked each document to it, so a change reports what it makes stale",
+      "Wrote the rules down once, as a rulebook and skills, so each new agent session starts from them",
+      "Moved the checks into CI and an editor hook, so a broken document fails before anyone can send it",
+      "Added a section-level Word reader that cut the AI token cost of a small document change from about 88,000 tokens to about 26,000",
+    ],
+    metrics: [
+      {
+        label: "Commits, sole committer",
+        value: "558",
+        note: "August to December 2026.",
+      },
+      {
+        label: "Agent skills",
+        value: "21",
+        note: "Covering the bid lifecycle; 3 of them orchestrate the others.",
+      },
+      {
+        label: "Token cost of a small edit",
+        value: "~26k",
+        baseline: "~88k",
+        note: "About 70% lower with a section-level Word reader.",
+      },
+      {
+        label: "Proposal template size",
+        value: "96 KB",
+        baseline: "2.2 MB",
+        note: "An inherited 145-page template reduced to a clean shell with no external links.",
+      },
+    ],
+    lenses: {
+      presales: {
+        summary:
+          "Proposals used to start as a copy of the last bid. This engine builds each one from the current RFP, ties every document to one set of facts, and checks the package in CI before it goes out.",
+        techFocus: ["Python", "draw.io", "GitLab CI"],
+        metricFocus: ["Commits, sole committer", "Agent skills", "Proposal template size"],
+      },
+      development: {
+        summary:
+          "21 agent skills, 32 Python tools and a blocking CI gate, built by one committer.",
+        techFocus: ["Python", "python-docx", "openpyxl", "GitLab CI"],
+        metricFocus: ["Token cost of a small edit", "Commits, sole committer", "Agent skills"],
+      },
+      infrastructure: {
+        summary:
+          "The tooling behind GPU cluster and GPU cloud proposals: one source of facts, linked documents, and a CI gate that blocks a stale or leaking package.",
+        techFocus: ["Python", "GitLab CI", "draw.io"],
+        metricFocus: ["Commits, sole committer", "Proposal template size"],
+      },
+    },
+  },
+  {
+    slug: "maktechnology-website",
+    title: "maktechnology.com Rebuild",
+    subtitle:
+      "A one-person rebuild of an AI and HPC infrastructure company's website, moved from an agency server to a static site the company owns",
+    category: "Web Platforms & Digital",
+    domains: ["web", "infra"],
+    period: "Nov – Dec 2026",
+    featured: true,
+    confidentiality:
+      "Built at MAK Technology. Public launch is planned for the end of December 2026; until then the site runs as a private preview.",
+    tagline: "A company website the company owns",
+    description: [
+      "The website of MAK Technology, an AI and HPC infrastructure integrator headquartered in Dubai. I have owned it end to end since late November 2026: page set, copy, design system, build, hosting, security, privacy wording, CI/CD and releases.",
+      "The legacy site had critical security and reliability issues, so I recommended replacing it instead of repairing it, and cut the original 36-page plan to 15 pages. The CEO approved that plan on 1 December 2026; I built 17.",
+      "A static Astro site generated from typed data: 17 indexable pages, 7 solution pages from one dynamic route, 60 components and 104 design tokens.",
+      "A hash-only Content Security Policy is generated at build time, a header parity test keeps the hosts in step, a secret scanner runs in CI, and a 34-rule content linter keeps prices, unapproved customer names and partnership claims off every page.",
+      "All 23 old URLs that search engines knew map to a redirect or a 410 rule, and a test keeps those rules identical on all three hosts.",
+      "Analytics load only after consent, which an end-to-end test proves, and the published cookie list has to match the code. Both follow UAE and KSA data-protection law.",
+      "199 commits across the site and its leads API, all mine.",
+    ],
+    technologies: [
+      "Astro",
+      "TypeScript",
+      "CSS",
+      "Cloudflare Workers",
+      "GitLab CI",
+      "Vitest",
+      "Playwright",
+      "axe-core",
+      "Lighthouse CI",
+      "Docker",
+      "nginx",
+      "Python",
+    ],
+    objective:
+      "The company website sat on an agency server, had critical security and reliability issues, and the company did not control its own web accounts. It needed rebuilding as something fast, accessible and company owned, without losing the search traffic the old site had earned.",
+    strategy: [
+      "Audited the legacy site first and recommended replacing it instead of patching it",
+      "Cut the scope from 36 planned pages to 15, then built 17, and took decisions to the CEO in batches",
+      "Deployed only from main and only the tested build, with GitLab pipelines sized to stay inside the free CI minutes",
+      "Moved both company domains to new DNS on 19 December 2026 with no downtime, after checking that all 19 DNS-only records matched and keeping company mail and device-management records intact",
+      "Moved the company's web accounts into company ownership, with a shared vault and two administrators",
+      "Wrote every decision down: about 20 structured reviews with written verdicts and 97 dated decision-log entries",
+    ],
+    architectureHighlights: [
+      "Static Astro 7 and TypeScript 6 build on Cloudflare Workers, with a Docker and nginx image kept as a standby host.",
+      "Site pipeline of 7 jobs over 5 stages, running unit and end-to-end tests, 53 axe-core accessibility audits and Lighthouse budgets on 12 URLs before any deploy.",
+      "Every inline script is SHA-256 hashed at build time, so the Content Security Policy needs no unsafe-inline.",
+      "An 88-line byte-range Worker, written to RFC 9110 and unit tested, makes the hero video play in Safari.",
+    ],
+    metrics: [
+      {
+        label: "Versioned releases",
+        value: "45",
+        note: "38 for the site and 7 for the leads API, between 2 and 19 December 2026.",
+      },
+      {
+        label: "Automated tests",
+        value: "~1,400",
+        note: "Unit, end-to-end and API tests together.",
+      },
+      {
+        label: "Home page LCP, mobile",
+        value: "0.78 s",
+        note: "Recorded at a Lighthouse performance score of 0.99.",
+      },
+      {
+        label: "Hosting cost",
+        value: "USD 0/mo",
+        note: "On company-owned Cloudflare Workers.",
+      },
+    ],
+    lenses: {
+      development: {
+        summary:
+          "Astro and TypeScript from typed data, a hash-only CSP generated at build time, and a pipeline that runs about 1,400 tests and 53 accessibility audits before anything deploys.",
+        techFocus: ["Astro", "TypeScript", "Cloudflare Workers", "Playwright", "Vitest", "axe-core"],
+        metricFocus: ["Versioned releases", "Automated tests", "Home page LCP, mobile"],
+      },
+      infrastructure: {
+        summary:
+          "Hosting moved from an agency server to company-owned Cloudflare Workers with a Docker and nginx standby, and both company domains moved to new DNS without downtime.",
+        techFocus: ["Cloudflare Workers", "Docker", "nginx", "GitLab CI"],
+        metricFocus: ["Hosting cost", "Versioned releases"],
+      },
+      presales: {
+        summary:
+          "The company's public face for customers and partners: 17 pages on its solutions and partners, with content rules that keep prices and unapproved customer names off every page.",
+        techFocus: ["Astro", "Cloudflare Workers", "Lighthouse CI"],
+        metricFocus: ["Versioned releases", "Home page LCP, mobile", "Hosting cost"],
+      },
+    },
+  },
+  {
+    slug: "mak-leads-api",
+    title: "Leads API for maktechnology.com",
+    subtitle:
+      "Serverless lead capture on Cloudflare Workers and D1 that saves every enquiry before it sends an email",
+    category: "Web Platforms & Digital",
+    domains: ["web", "systems"],
+    period: "Dec 2026",
+    confidentiality:
+      "Built at MAK Technology. Hostnames, account identifiers and mailbox names are withheld.",
+    tagline: "No lead lost, none sent twice",
+    description: [
+      "The back end behind the company website's enquiry forms. I was its only architect and developer, and took it from scaffold to a tested v0.2.1 in one day (17 commits on 7 December 2026). It was deployed in December 2026.",
+      "A ports-and-adapters core runs on two runtimes: Cloudflare Workers with D1 as the primary, and Node with SQLite in a non-root Docker image as a standby.",
+      "Outbox delivery: the lead is written to the database before the 201 response, and the email goes out afterwards with 7 retries over about 17.5 hours. A lease stops a lead from being sent twice, and idempotency keys with a 10-minute dedup window catch double submits.",
+      "Mail goes through Microsoft Graph with certificate-based auth. The JWT client assertion is signed in Web Crypto (PS256, with an RS256 fallback) without an auth library, and the app can send from exactly one mailbox.",
+      "Spam controls without a CAPTCHA: a honeypot, a 3-second time trap, content scoring, per-IP and per-email rate limits, an origin allow-list and edge WAF rules.",
+      "It stores no IP address, user agent or cookie. The logger accepts only 15 named fields, and leads are kept for 12 months, spam for 30 days and counters for 48 hours.",
+    ],
+    technologies: [
+      "TypeScript",
+      "Hono",
+      "Cloudflare Workers",
+      "D1",
+      "Microsoft Graph",
+      "Node.js",
+      "SQLite",
+      "Docker",
+    ],
+    objective:
+      "The new website needed a lead path the company owned: one that keeps an enquiry when email delivery fails, never sends it twice, stores as little personal data as possible, and runs without a paid plan.",
+    strategy: [
+      "Saved each lead before replying to the visitor, then delivered the email from an outbox with retries and a lease",
+      "Kept the core free of platform code, so the same logic runs on Workers and in Docker",
+      "Scoped the mail permission to a single mailbox with Exchange RBAC for Applications",
+      "Benchmarked CPU per request against the free-tier limit before choosing a plan",
+    ],
+    metrics: [
+      {
+        label: "CPU per lead",
+        value: "0.39 ms",
+        note: "Against a 10 ms free-tier limit (local benchmark), so no paid plan is needed.",
+      },
+      {
+        label: "Scaffold to tested release",
+        value: "1 day",
+        note: "v0.2.1, 17 commits on 7 December 2026.",
+      },
+      {
+        label: "Delivery retries",
+        value: "7",
+        note: "Over about 17.5 hours, with a lease so a lead is never sent twice.",
+      },
+      {
+        label: "API test cases",
+        value: "~267",
+        note: "Counted from the API test files.",
+      },
+    ],
+    lenses: {
+      development: {
+        summary:
+          "Hono and TypeScript on Workers and D1, an outbox with leased retries, and a Graph client assertion signed in Web Crypto without an auth library.",
+        techFocus: ["Hono", "TypeScript", "Cloudflare Workers", "D1", "Microsoft Graph"],
+        metricFocus: ["CPU per lead", "Scaffold to tested release", "API test cases"],
+      },
+      infrastructure: {
+        summary:
+          "One core on two runtimes: Workers and D1 as primary, Node and SQLite in a non-root Docker image as standby, at 0.39 ms of CPU per lead.",
+        techFocus: ["Cloudflare Workers", "D1", "Docker", "SQLite"],
+        metricFocus: ["CPU per lead", "Delivery retries"],
+      },
+      presales: {
+        summary:
+          "Every enquiry from the website is saved before the visitor sees a confirmation, so a mail outage delays a lead instead of losing it.",
+        techFocus: ["Cloudflare Workers", "Microsoft Graph"],
+        metricFocus: ["Delivery retries", "CPU per lead"],
+      },
+    },
+  },
+
   // --- Infrastructure & solution architecture -------------------------------
   // Delivered at MAK Technology. The engagements can't be named; the
   // architecture, the audit and the numbers are first-hand. Every figure here is
@@ -88,7 +432,7 @@ export const PROJECTS: ProjectItem[] = [
       "Provision and image: dual-provisioner DHCP hands chassis to MAAS, which commissions and disk-installs them; Warewulf then boots the compute nodes diskless from a three-variant image bake.",
       "Orchestrate and execute: a FastAPI control plane turns each HTTP request into a queued Celery task that opens exactly one SSH session against the live cluster, with stdout and stderr merged and streamed.",
       "Schedule, store and stream: Slurm on the control node, a six-stage GPFS deployment for parallel storage, Spack/Lmod environment stacks, and an Open OnDemand portal so a researcher never needs an SSH client.",
-      "A cross-cutting plane wraps all three stages — Keycloak realm bootstrap, three-role RBAC, a TLS edge, an SSH access proxy, and Prometheus/Grafana scraping the scheduler and the storage servers.",
+      "A cross-cutting plane wraps all three stages: Keycloak realm bootstrap, three-role RBAC, a TLS edge, an SSH access proxy, and Prometheus/Grafana scraping the scheduler and the storage servers.",
       "Every long-running operation has the same shape: route to Celery to a single SSH session to the Redis ledger to a WebSocket, so a reload mid-deployment reattaches to the run instead of losing it.",
     ],
     technologies: [
@@ -114,7 +458,7 @@ export const PROJECTS: ProjectItem[] = [
       "Lmod",
     ],
     objective:
-      "A production HPC cluster was being operated by hand — SSH sessions, ad-hoc playbooks and tribal knowledge — which made every provisioning, imaging or storage change unreviewable and unrepeatable. The platform had to put one control plane over the metal without taking the cluster offline to do it.",
+      "A production HPC cluster was being operated by hand, through SSH sessions, ad-hoc playbooks and tribal knowledge, which made every provisioning, imaging or storage change unreviewable and unrepeatable. The platform had to put one control plane over the metal without taking the cluster offline to do it.",
     strategy: [
       "Modelled every operation as a queued task rather than a request thread, so a deployment survives a browser reload and can never run twice concurrently",
       "Held a single deployment lock in the control plane, so a double-clicked wizard or a second browser tab joins the run in flight instead of racing it",
@@ -125,9 +469,9 @@ export const PROJECTS: ProjectItem[] = [
     architectureHighlights: [
       "Nine containers from the TLS edge through to the dashboards, over four host tiers: orchestration, control plane, diskless HPC nodes, and disk-installed storage.",
       "Fifteen Celery tasks across nine modules, every one streaming into the same Redis log ledger and out over one WebSocket.",
-      "Keycloak OIDC with three roles gating every privileged route and the log socket itself — not just the UI.",
+      "Keycloak OIDC with three roles gating every privileged route and the log socket itself, as well as the UI.",
       "A six-stage GPFS deployment that probes before each step and re-runs rather than duplicating, so a partial storage build resumes instead of restarting.",
-      "Identity, transport and telemetry are a cross-cutting plane rather than a fourth stage — every request is gated before any work happens, and every stage is scraped by the same collector.",
+      "Identity, transport and telemetry are a cross-cutting plane rather than a fourth stage: every request is checked before any work happens, and every stage is scraped by the same collector.",
     ],
     metrics: [
       {
@@ -156,19 +500,19 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       infrastructure: {
         summary:
-          "Bare metal to running jobs in one pipeline — MAAS provisioning, Warewulf diskless imaging, Slurm scheduling and a six-stage GPFS build, all driven from one control plane with live log streaming.",
+          "Bare metal to running jobs in one pipeline: MAAS provisioning, Warewulf diskless imaging, Slurm scheduling and a six-stage GPFS build, all driven from one control plane with live log streaming.",
         techFocus: ["Slurm", "GPFS", "MAAS", "Warewulf", "Ansible", "Keycloak"],
         metricFocus: ["Manual SSH operations", "Orchestration surface", "Scheduler memory accuracy"],
       },
       presales: {
         summary:
-          "The cluster was being run by hand, so no provisioning or storage change was reviewable. This is the control plane that made cluster operations auditable — and the audit that proved it.",
+          "The cluster was being run by hand, so no provisioning or storage change was reviewable. This is the control plane that made cluster operations auditable, and the audit I ran on it before handover.",
         techFocus: ["Slurm", "GPFS", "MAAS", "Keycloak", "Prometheus"],
         metricFocus: ["Critical findings closed", "Manual SSH operations"],
       },
       development: {
         summary:
-          "A FastAPI and Celery control plane where every long-running operation has one shape — route, task, a single SSH session, Redis ledger, WebSocket — so a reload reattaches instead of losing the run.",
+          "A FastAPI and Celery control plane where every long-running operation has one shape (route, task, a single SSH session, Redis ledger, WebSocket), so a reload reattaches instead of losing the run.",
         techFocus: ["Python", "FastAPI", "Celery", "Redis", "React", "asyncssh"],
         metricFocus: ["Orchestration surface", "Critical findings closed"],
       },
@@ -178,7 +522,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "k8s-bare-metal-automation",
     title: "Bare-Metal Kubernetes Automation Platform",
     subtitle:
-      "From an empty rack to a production, GitOps-managed, security-hardened Kubernetes cluster — declarative end to end",
+      "From an empty rack to a production, GitOps-managed, security-hardened Kubernetes cluster, declared end to end",
     category: "Infrastructure & Platform Engineering",
     domains: ["infra", "systems"],
     period: "2026",
@@ -214,18 +558,18 @@ export const PROJECTS: ProjectItem[] = [
       "Docker",
     ],
     objective:
-      "Cluster builds were manual, so no two environments matched and no rebuild was trustworthy. The platform had to make the entire path — OS, cluster, add-ons and day-2 operations — declarative, reviewable and re-runnable from an empty rack.",
+      "Cluster builds were manual, so no two environments matched and no rebuild was trustworthy. The platform had to make the entire path (OS, cluster, add-ons and day-2 operations) declarative, reviewable and re-runnable from an empty rack.",
     strategy: [
       "Split the path into three stages with an explicit artefact handed between them, so any stage can be re-entered on demand without unwinding the others",
       "Kept the playbooks idempotent and the inventory in version control, so a rebuild is a re-run rather than a fresh improvisation",
-      "Applied security hardening inside the bootstrap run — encrypted CNI, Pod Security Standards, least-privilege RBAC, API audit logging and CIS-aligned kubelet flags — so a cluster is never briefly unhardened",
+      "Applied security hardening inside the bootstrap run (encrypted CNI, Pod Security Standards, least-privilege RBAC, API audit logging and CIS-aligned kubelet flags), so a cluster is never briefly unhardened",
       "Delivered add-ons through one app-of-apps root so platform state is declared in Git and drift is corrected continuously rather than discovered later",
       "Wrote the five day-2 runbooks as automation against the same inventory, so the recovery path is exercised by the same code that built the cluster",
     ],
     architectureHighlights: [
       "Three control-plane replicas holding a stacked etcd quorum behind a floating virtual IP, so losing a master never loses the cluster.",
       "Calico CNI with WireGuard encryption for node-to-node pod traffic, default-deny east-west policy, and Pod Security Standards enforced per namespace.",
-      "One app-of-apps ArgoCD root rendering storage, observability, logging, cost, ingress and HPC workloads — with self-heal and prune enabled.",
+      "One app-of-apps ArgoCD root rendering storage, observability, logging, cost, ingress and HPC workloads, with self-heal and prune enabled.",
       "Slurm-on-Kubernetes so batch HPC scheduling runs beside the platform's own pods rather than on separate hardware.",
     ],
     metrics: [
@@ -233,7 +577,7 @@ export const PROJECTS: ProjectItem[] = [
         label: "Manual OS install steps",
         value: "0",
         baseline: "every node",
-        note: "Every node PXE-booted and imaged from a machine profile — no operator at the rack.",
+        note: "Every node PXE-booted and imaged from a machine profile, with no operator at the rack.",
       },
       {
         label: "Cluster & add-on state in Git",
@@ -248,19 +592,19 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: "Day-2 runbooks as automation",
         value: "5",
-        note: "Certificate rotation, etcd backup and restore, node replacement, cluster upgrade, disaster recovery — shipped as code, not documentation.",
+        note: "Certificate rotation, etcd backup and restore, node replacement, cluster upgrade, disaster recovery, all shipped as code.",
       },
     ],
     lenses: {
       infrastructure: {
         summary:
-          "MAAS zero-touch provisioning, Kubespray hardened HA bootstrap, ArgoCD GitOps delivery — with the five day-2 runbooks shipped as automation against the same inventory.",
+          "MAAS zero-touch provisioning, Kubespray hardened HA bootstrap, ArgoCD GitOps delivery, and the five day-2 runbooks shipped as automation against the same inventory.",
         techFocus: ["MAAS", "Kubespray", "Ansible", "ArgoCD", "Calico", "WireGuard"],
         metricFocus: ["Manual OS install steps", "Cluster & add-on state in Git", "Day-2 runbooks as automation"],
       },
       presales: {
         summary:
-          "No two environments matched and no rebuild was trustworthy. This is the declarative path from empty rack to hardened, continuously reconciled cluster — and the day-2 model that keeps it that way.",
+          "No two environments matched and no rebuild was trustworthy. This is the declarative path from empty rack to hardened, continuously reconciled cluster, plus the day-2 model that keeps it that way.",
         techFocus: ["Kubernetes", "ArgoCD", "Terraform", "MAAS"],
         metricFocus: ["Cluster & add-on state in Git", "Manual OS install steps"],
       },
@@ -276,7 +620,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "gpu-cloud-reference-architecture",
     title: "GPU Cloud Reference Architecture",
     subtitle:
-      "Multi-tenant GPU-as-a-Service on one physical substrate — hard tenant boundaries at every layer, from the data plane up to identity",
+      "Multi-tenant GPU-as-a-Service on one physical substrate, with hard tenant boundaries at every layer, from the data plane up to identity",
     category: "Solution Architecture & Technical Pre-Sales",
     domains: ["architecture", "infra", "hpc"],
     period: "2026",
@@ -287,10 +631,10 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Five isolation layers, one physical substrate",
     description: [
       "Enterprise reference architecture and RFP-grade technical documentation for a multi-tenant GPU-as-a-Service platform, authored for large-scale bids.",
-      "A five-layer tenant isolation model — data, GPU/MIG, quota, network, identity — where every layer carries its own boundary rather than relying on the one below it.",
+      "A five-layer tenant isolation model (data, GPU/MIG, quota, network, identity) where every layer carries its own boundary rather than relying on the one below it.",
       "Shared resource pools rather than tenant-dedicated hardware: a bin-packing GPU pool with MIG partitioning and DCGM health gating, tiered storage from NVMe hot through object capacity, and a non-blocking spine-leaf fabric with RoCEv2.",
       "One tenant-scoped control plane: Keycloak OIDC realms, namespace-per-tenant with ResourceQuota and LimitRange defaults, OPA/Gatekeeper admission policy, and per-tenant KMS keys and audit trails.",
-      "Chargeback and governance designed in rather than added later — cost centre attribution per tenant, monthly showback, and a tenant onboarding path where quota and policy are inherited from a template.",
+      "Chargeback and governance designed in rather than added later: cost centre attribution per tenant, monthly showback, and a tenant onboarding path where quota and policy are inherited from a template.",
       "Around 50 architecture diagrams plus compliance and RACI documentation supporting the bid.",
     ],
     technologies: [
@@ -310,7 +654,7 @@ export const PROJECTS: ProjectItem[] = [
       "Docker",
     ],
     objective:
-      "A GPU cloud bid needed an architecture that could put many tenants on one physical substrate and still defend the isolation claim layer by layer — technically, commercially, and under RFP scrutiny.",
+      "A GPU cloud bid needed an architecture that could put many tenants on one physical substrate and still defend the isolation claim layer by layer, technically, commercially, and under RFP scrutiny.",
     strategy: [
       "Made isolation a stack rather than a feature: each of the five layers holds its own boundary, so no single control is load-bearing for the whole tenancy claim",
       "Chose shared pools with hard partitioning over dedicated hardware per tenant, so utilisation stays economic without softening the boundary",
@@ -322,13 +666,13 @@ export const PROJECTS: ProjectItem[] = [
       "Five isolation layers: data (per-tenant KMS key, PV/PVC, bucket scoping), GPU/MIG (isolated resource claims, no cross-tenant node sharing), quota (ResourceQuota, LimitRange, PriorityClass), network (per-tenant VRF/VLAN, default-deny east-west, isolated ingress), and identity (OIDC realm per tenant, SSO/SAML federation, MFA on admin roles).",
       "One control plane where every API surface is tenant-scoped, with OPA/Gatekeeper blocking on violation at admission.",
       "Shared GPU pool with a bin-packing scheduler, MIG partitions, node taints and tolerations, and DCGM health gating.",
-      "Tiered storage — NVMe hot tier through object capacity tier — with RDMA transport over a non-blocking spine-leaf fabric.",
+      "Tiered storage, from an NVMe hot tier to an object capacity tier, with RDMA transport over a non-blocking spine-leaf fabric.",
     ],
     metrics: [
       {
         label: "Tenant isolation layers",
         value: "5",
-        note: "Data, GPU/MIG, quota, network, identity — each holding its own boundary.",
+        note: "Data, GPU/MIG, quota, network and identity, each holding its own boundary.",
       },
       {
         label: "Architecture diagrams authored",
@@ -344,7 +688,7 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       presales: {
         summary:
-          "The bid needed a multi-tenant GPU cloud whose isolation claim held up layer by layer. Five isolation layers, shared pools with hard partitioning, chargeback designed in — with ~50 diagrams and the compliance set behind it.",
+          "The bid needed a multi-tenant GPU cloud whose isolation claim held up layer by layer. Five isolation layers, shared pools with hard partitioning, chargeback designed in, with ~50 diagrams and the compliance set behind it.",
         techFocus: ["Solution Architecture", "Kubernetes", "NVIDIA MIG", "Keycloak", "OIDC"],
         metricFocus: ["Tenant isolation layers", "Architecture diagrams authored", "Tenant-dedicated hardware"],
       },
@@ -366,7 +710,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "enterprise-sla-framework",
     title: "Enterprise SLA & Incident-Response Framework",
     subtitle:
-      "The support operating model behind a multi-tenant GPU platform — severity classification, response and restore commitments, escalation, and the RCA loop that feeds improvements back",
+      "The support operating model behind a multi-tenant GPU platform: severity classification, response and restore commitments, escalation, and the RCA loop that feeds improvements back",
     category: "Solution Architecture & Technical Pre-Sales",
     domains: ["architecture"],
     period: "2026",
@@ -377,9 +721,9 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "What the platform promises, and who answers when it does not",
     description: [
       "The support operating model that backs a platform's contract: what counts as an incident, how fast someone answers, who they escalate to, and how the fix becomes a permanent change.",
-      "A seven-step incident lifecycle — detect, triage and classify, respond and mitigate, restore service, verify with the tenant, root cause analysis, preventive action — with the tooling named at each step.",
+      "A seven-step incident lifecycle (detect, triage and classify, respond and mitigate, restore service, verify with the tenant, root cause analysis, preventive action), with the tooling named at each step.",
       "A severity and commitment matrix from P0 (platform-wide outage affecting multiple tenants) to P3 (cosmetic or informational), each with a response and a restore target, and an explicit distinction between the two.",
-      "A four-level escalation ladder from service desk through platform engineering and architecture/SME to vendor TAC and OEM support, with warm handoff — the raising level retains ownership until accepted.",
+      "A four-level escalation ladder from service desk through platform engineering and architecture/SME to vendor TAC and OEM support, with warm handoff: the raising level retains ownership until accepted.",
       "Governance designed as a cadence rather than a document: monthly service review on SLA attainment and open actions, SLA credit reporting mapped to the commitment matrix, a dependency register, and a quarterly review of the matrix and escalation contacts.",
     ],
     technologies: [
@@ -397,15 +741,15 @@ export const PROJECTS: ProjectItem[] = [
     objective:
       "A multi-tenant GPU platform was going to contract without a defined support model, so the availability promise had no severity definitions, no named response commitments, and no escalation path to stand behind it.",
     strategy: [
-      "Separated response from restore in the matrix — acknowledgement with a named engineer engaged is a different promise from service returned to the agreed operating state, and conflating them is how SLAs get disputed",
+      "Separated response from restore in the matrix. Acknowledgement with a named engineer engaged is a different promise from service returned to the agreed operating state, and conflating them is how SLAs get disputed",
       "Made severity a triage decision confirmed with the tenant, with disputes resolved upward and never downward",
       "Gave P0 a bypass: exec, platform engineering and vendor support engage in parallel rather than climbing the ladder step by step",
-      "Closed the loop back into the platform — every RCA produces a runbook, monitoring rule or config change that is shipped and tracked, so the framework changes the system rather than only describing it",
+      "Closed the loop back into the platform: every RCA produces a runbook, monitoring rule or config change that is shipped and tracked, so the framework changes the system rather than only describing it",
       "Tied SLA credit reporting to the same commitment matrix, so the commercial and operational documents cannot disagree",
     ],
     architectureHighlights: [
       "P0: 15-minute response commitment, 4-hour restore target, 24×7 on-call, immediate exec plus OEM/vendor TAC engagement in parallel.",
-      "Four severity tiers each carrying a definition, a response commitment, a restore target and an escalation owner — P1 1h/8h, P2 4h/3 business days, P3 next business day and scheduled release.",
+      "Four severity tiers each carrying a definition, a response commitment, a restore target and an escalation owner. P1 1h/8h, P2 4h/3 business days, P3 next business day and scheduled release.",
       "Warm-handoff escalation across four levels, so ownership is never dropped between tiers.",
       "The preventive-action step feeds runbook and monitoring updates back into the platform, closing the lifecycle rather than ending it at 'restored'.",
     ],
@@ -418,7 +762,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: "P0 restore target",
         value: "4 h",
-        note: "Service returned to the agreed operating state — not necessarily the permanent fix.",
+        note: "Service returned to the agreed operating state, which may come before the permanent fix.",
       },
       {
         label: "Severity tiers and escalation levels",
@@ -434,7 +778,7 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       presales: {
         summary:
-          "The availability promise had no severity definitions and no escalation path behind it. This is the matrix, the ladder and the RCA loop that make it contractible — and reportable every month.",
+          "The availability promise had no severity definitions and no escalation path behind it. This is the matrix, the ladder and the RCA loop that make it contractible and reportable every month.",
         techFocus: ["Solution Architecture"],
         metricFocus: [
           "P0 response commitment",
@@ -845,7 +1189,7 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       infrastructure: {
         summary:
-          "Chord-style ring topology with O(log N) finger-table routing, replication, and fault tolerance — the operational concerns of running a distributed store, not just the lookup algorithm.",
+          "Chord-style ring topology with O(log N) finger-table routing, replication, and fault tolerance: the operational concerns of running a distributed store, not just the lookup algorithm.",
         techFocus: ["DHT", "IPFS"],
       },
       presales: {
@@ -868,7 +1212,7 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       infrastructure: {
         summary:
-          "A multi-threaded TCP server handles game rooms and stroke sync over a custom, delta-encoded protocol — the networking layer that scales past a single game session.",
+          "A multi-threaded TCP server handles game rooms and stroke sync over a custom, delta-encoded protocol, the networking layer that scales past a single game session.",
         techFocus: ["TCP", "pthreads"],
       },
       presales: {
@@ -897,7 +1241,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       presales: {
         summary:
-          "Needed role-based access and a documented API surface a client team could integrate against, not just working endpoints — RBAC, JWT auth, and Swagger were the answer.",
+          "Needed role-based access and a documented API surface a client team could integrate against, beyond working endpoints, so RBAC, JWT auth and Swagger came in.",
         techFocus: ["JWT", "Swagger", "ASP.NET Core"],
       },
     },
@@ -916,12 +1260,12 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       infrastructure: {
         summary:
-          "Range-request audio streaming over a REST API backed by PostgreSQL full-text search — the parts of the stack that matter once this runs behind a real CDN or edge layer.",
+          "Range-request audio streaming over a REST API backed by PostgreSQL full-text search: the parts of the stack that matter once this runs behind a real CDN or edge layer.",
         techFocus: ["Express", "PostgreSQL"],
       },
       presales: {
         summary:
-          "Needed playback that behaves like a real audio product — seek, resume, search — rather than a file download, which drove the choice of range requests and full-text search over a flat file list.",
+          "Needed playback that behaves like a real audio product (seek, resume, search) rather than a file download, which drove the choice of range requests and full-text search over a flat file list.",
         techFocus: ["HTML5 Audio", "PostgreSQL"],
       },
     },
@@ -939,7 +1283,7 @@ export const PROJECTS: ProjectItem[] = [
     lenses: {
       infrastructure: {
         summary:
-          "Real-time sync over WebSockets with MongoDB/GridFS for media storage — the state-and-media split that matters once multiple listeners share one session.",
+          "Real-time sync over WebSockets with MongoDB/GridFS for media storage, the state-and-media split that matters once multiple listeners share one session.",
         techFocus: ["WebSockets", "MongoDB"],
       },
       presales: {

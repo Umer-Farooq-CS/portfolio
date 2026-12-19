@@ -103,7 +103,7 @@ export default function LandingHero() {
                   aria-hidden="true"
                   className={`h-1.5 w-1.5 rounded-full ${clock.awake ? "bg-systems" : "bg-graphite"}`}
                 />
-                <span className="text-systems-type">Open to work</span>
+                <span className="text-systems-type">Open to conversations</span>
               </span>
               <span aria-hidden="true" className="h-px w-4 bg-border" />
               <span>

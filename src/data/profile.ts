@@ -1,9 +1,9 @@
-// Profile data derived from master_detailed_cv.tex
+// Profile data derived from master_detailed_cv.tex and Career Inventory/CAREER-FACTS.md
 
 import type { DomainAccent } from "./taxonomy";
 
 export const PROFESSIONAL_SUMMARY =
-  "I build the systems underneath AI and HPC workloads — the bare-metal Kubernetes and HPC platforms they run on, the GPU kernels that make them fast, and the pipelines that check their own output before returning it. The work runs in three strands: infrastructure and platform engineering for enterprise GPU-as-a-Service deployments, the solution architecture and support models behind the bids for them, and the GPU, quantum and AI development the platforms exist to serve. Every number on this site is one I measured.";
+  "I lead solutions, partner and digital work at MAK Technology, an AI and HPC infrastructure integrator headquartered in Dubai. The core of the job is turning a customer's requirement into a design and a proposal they can buy against: GPU clusters, GPU-as-a-Service platforms, HPC and storage. Before this role I built those platforms at MAK, from bare-metal Kubernetes to the control plane over a Slurm cluster, and before that GPU-accelerated quantum simulation software at FAST-NUCES. I also rebuilt the company's website and its leads API.";
 
 export interface EducationItem {
   degree: string;
@@ -67,6 +67,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "PyTorch, TensorFlow/Keras for CNNs, RNNs/LSTMs, diffusion and GAN models",
       "Retrieval-Augmented Generation (RAG), semantic search, FAISS, evaluation with NDCG/MAP",
       "Multi-agent AI workflows, prompt engineering, and tool-augmented pipelines",
+      "Agent workflows with skills, hooks and CI checks for generating and checking documents",
     ],
   },
   {
@@ -90,9 +91,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: "Full-Stack Development & Platforms",
     accent: "interface",
     items: [
-      "React, Next.js, Node.js/Express, FastAPI, RESTful API design",
+      "Astro, React, Next.js and TypeScript; Node.js, Hono and FastAPI for APIs",
+      "Cloudflare Workers and D1, Docker and nginx; GitLab CI and GitHub Actions pipelines that deploy only tested builds",
+      "Accessibility (WCAG 2.2 AA), web performance budgets, technical SEO, and Content Security Policy",
       ".NET, JavaFX, desktop applications with PostgreSQL/MySQL backends",
-      "Kubernetes, Docker, GitHub Actions, and CI/CD for reproducible deployments",
     ],
   },
   {
@@ -100,20 +102,24 @@ export const SKILL_GROUPS: SkillGroup[] = [
     accent: "systems",
     items: [
       "Bare-metal provisioning with MAAS, Warewulf diskless imaging, and IPMI/Redfish out-of-band control",
-      "Hardened Kubernetes bootstrap with Kubespray and Ansible — encrypted CNI, Pod Security Standards, least-privilege RBAC, CIS-aligned kubelet",
+      "Hardened Kubernetes bootstrap with Kubespray and Ansible: encrypted CNI, Pod Security Standards, least-privilege RBAC, CIS-aligned kubelet",
       "GitOps delivery with ArgoCD, Helm and Kustomize; Terraform and inventory-as-code",
       "Slurm scheduling and GPFS parallel storage; Spack and Lmod environment stacks",
       "Prometheus, Grafana and Loki observability; Keycloak OIDC single sign-on and role-based access",
+      "GPU platform software (NVIDIA drivers, GPU Operator, DCGM, MIG) and GPU cloud platforms including Rafay, Red Hat OpenShift AI and SUSE Rancher",
+      "Storage and fabrics: WEKA, Ceph and IBM Storage Scale; InfiniBand, Spectrum-X Ethernet and RoCEv2, including optics and cabling checks",
     ],
   },
   {
     title: "Solution Architecture & Technical Pre-Sales",
     accent: "neural",
     items: [
-      "Enterprise reference architectures and RFP-grade technical proposals for large-scale bids",
-      "Multi-tenant isolation design across identity, quota, network, GPU/MIG partitioning and data",
-      "SLA and incident-response frameworks — severity tiers, response and restore commitments, escalation ladders, and the RCA loop back into runbooks",
-      "Compliance, RACI and architecture diagram sets that hold up under customer review",
+      "RFP and RFQ responses for AI and HPC infrastructure: technical proposals, statements of work, and go/no-go recommendations",
+      "Clause-by-clause compliance matrices, RACI and WBS, and technical review of vendor quotations before they reach the customer",
+      "Enterprise reference architectures, including multi-tenant isolation across identity, quota, network, GPU/MIG partitioning and data",
+      "SLA and incident-response frameworks: severity tiers, response and restore commitments, escalation ladders, and the RCA loop back into runbooks",
+      "Vendor evaluations, and coordination with OEMs, distributors and software vendors on bids",
+      "Document automation with python-docx, openpyxl, python-pptx and draw.io, checked in CI",
     ],
   },
 ];

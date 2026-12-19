@@ -24,6 +24,82 @@ export interface Intent {
 
 export const INTENTS: Intent[] = [
   {
+    id: "gpu-cloud-design",
+    title: "I need this architected before we commit to it",
+    response:
+      "Turn the requirement into a reference architecture that holds up in customer review: multi-tenant isolation, capacity and chargeback, and the support model that lets it be sold with a commitment behind it.",
+    deliverables: [
+      "Reference architecture and diagram set, with the isolation model stated layer by layer",
+      "RFP-grade technical response, compliance mapping and RACI",
+      "SLA and incident-response framework: severity tiers, response and restore commitments, escalation ladder, RCA loop",
+    ],
+    accent: "neural",
+    subject: "Architecture and technical proposal",
+    template:
+      "What the platform has to do:\n\nWho the tenants or customers are:\n\nThe bid or decision this feeds, and when:\n",
+  },
+  {
+    id: "rfp-response",
+    title: "I have an infrastructure RFP and the technical answer has to hold up",
+    response:
+      "Read every clause, design the answer against it, and write the compliance matrix, technical proposal and statement of work so they agree with each other. I also check the vendor quotations against the requirement before anything goes to the customer.",
+    deliverables: [
+      "Clause-by-clause compliance matrix, with deviations declared",
+      "Technical proposal and SOW that match the matrix",
+      "Quotation review covering optics, power, licensing and scope gaps",
+    ],
+    accent: "neural",
+    subject: "RFP or tender response",
+    template:
+      "What the tender is for:\n\nSubmission deadline:\n\nWhat you have so far (RFP, quotes, drafts):\n",
+  },
+  {
+    id: "cluster-platform",
+    title: "I need a cluster or GPU platform stood up, not hand-run",
+    response:
+      "Automate the whole path, from bare-metal provisioning and hardened cluster bootstrap to GitOps delivery and the scheduler and parallel storage on top, so a rebuild is a re-run instead of an improvisation.",
+    deliverables: [
+      "Zero-touch provisioning and imaging from a machine profile",
+      "Hardened, highly-available cluster with the state declared in Git",
+      "Day-2 runbooks shipped as automation: certificate rotation, backup and restore, node replacement, upgrade, recovery",
+    ],
+    accent: "systems",
+    subject: "Cluster or GPU platform build",
+    template:
+      "What the cluster is for:\n\nHardware and how it's racked today:\n\nWho operates it now, and how:\n",
+  },
+  {
+    id: "review",
+    title: "I want someone to check our architecture",
+    response:
+      "Read the system, find where it will break first, and say so plainly, with the reasoning behind the verdict.",
+    deliverables: [
+      "Written review, ordered by what will hurt soonest",
+      "Concrete fixes, with effort estimates",
+      "A walkthrough call to argue about it",
+    ],
+    /* The nine-part audit on the HPC platform is what this looks like when it
+       runs against a real delivered system. */
+    accent: "systems",
+    subject: "Architecture review",
+    template: "What the system does:\n\nWhat worries you about it:\n\nStack:\n",
+  },
+  {
+    id: "company-website",
+    title: "Our company website is slow, hard to change, or not really ours",
+    response:
+      "Rebuild it as a static site from typed data, host it on accounts the company owns, and put accessibility, performance and security checks in CI so it stays fast after launch.",
+    deliverables: [
+      "Static site with a design system, deployed from CI on tested builds only",
+      "Lead capture that saves every enquiry before anyone is emailed",
+      "Redirects for every old URL, plus accessibility and performance budgets on each change",
+    ],
+    accent: "interface",
+    subject: "Company website rebuild",
+    template:
+      "Your current site:\n\nWhat is wrong with it:\n\nWho has to approve changes:\n",
+  },
+  {
     id: "cuda-kernel",
     title: "My GPU kernel is slower than it should be",
     response:
@@ -42,7 +118,7 @@ export const INTENTS: Intent[] = [
     id: "parallelize",
     title: "This job takes hours and I need it to take minutes",
     response:
-      "Work out what's actually parallel, pick the right model — threads, MPI, GPU, or all three — and measure the scaling honestly.",
+      "Work out what's actually parallel, pick the right model (threads, MPI, GPU, or all three), and measure the scaling honestly.",
     deliverables: [
       "Scaling study with a speedup curve, not a single number",
       "Parallel implementation with correctness checks",
@@ -51,20 +127,6 @@ export const INTENTS: Intent[] = [
     accent: "thermal",
     subject: "Parallelizing a slow workload",
     template: "What the job does:\n\nHow long it takes now:\n\nHardware available:\n",
-  },
-  {
-    id: "quantum-sim",
-    title: "I need to simulate or compare quantum circuits",
-    response:
-      "Build the simulation, or the platform around it — Qiskit, Cirq, PennyLane, and OpenQASM, with conversion between them.",
-    deliverables: [
-      "Working simulation with visualized states and measurements",
-      "Cross-framework circuit conversion where you need it",
-      "A path to scale past what one machine can hold",
-    ],
-    accent: "cryo",
-    subject: "Quantum simulation work",
-    template: "What you're simulating:\n\nFramework you're on:\n\nQubit count and depth:\n",
   },
   {
     id: "rag",
@@ -82,6 +144,20 @@ export const INTENTS: Intent[] = [
       "What the system does:\n\nHow it fails right now:\n\nWhat 'correct' means for you:\n",
   },
   {
+    id: "quantum-sim",
+    title: "I need to simulate or compare quantum circuits",
+    response:
+      "Build the simulation, or the platform around it, in Qiskit, Cirq, PennyLane and OpenQASM, with conversion between them.",
+    deliverables: [
+      "Working simulation with visualized states and measurements",
+      "Cross-framework circuit conversion where you need it",
+      "A path to scale past what one machine can hold",
+    ],
+    accent: "cryo",
+    subject: "Quantum simulation work",
+    template: "What you're simulating:\n\nFramework you're on:\n\nQubit count and depth:\n",
+  },
+  {
     id: "full-stack",
     title: "I need the whole thing built, not just the fast part",
     response:
@@ -94,52 +170,6 @@ export const INTENTS: Intent[] = [
     accent: "interface",
     subject: "Full-stack build",
     template: "What you're building:\n\nWho uses it:\n\nTimeline:\n",
-  },
-  {
-    id: "cluster-platform",
-    title: "I need a cluster or GPU platform stood up, not hand-run",
-    response:
-      "Automate the whole path — bare-metal provisioning, hardened cluster bootstrap, GitOps delivery, and the scheduler and parallel storage over it — so a rebuild is a re-run rather than an improvisation.",
-    deliverables: [
-      "Zero-touch provisioning and imaging from a machine profile",
-      "Hardened, highly-available cluster with the state declared in Git",
-      "Day-2 runbooks shipped as automation: certificate rotation, backup and restore, node replacement, upgrade, recovery",
-    ],
-    accent: "systems",
-    subject: "Cluster or GPU platform build",
-    template:
-      "What the cluster is for:\n\nHardware and how it's racked today:\n\nWho operates it now, and how:\n",
-  },
-  {
-    id: "gpu-cloud-design",
-    title: "I need this architected before we commit to it",
-    response:
-      "Turn the requirement into a reference architecture that survives customer review — multi-tenant isolation, capacity and chargeback, and the support model that lets it be sold with a commitment behind it.",
-    deliverables: [
-      "Reference architecture and diagram set, with the isolation model stated layer by layer",
-      "RFP-grade technical response, compliance mapping and RACI",
-      "SLA and incident-response framework: severity tiers, response and restore commitments, escalation ladder, RCA loop",
-    ],
-    accent: "neural",
-    subject: "Architecture and technical proposal",
-    template:
-      "What the platform has to do:\n\nWho the tenants or customers are:\n\nThe bid or decision this feeds, and when:\n",
-  },
-  {
-    id: "review",
-    title: "I want someone to check our architecture",
-    response:
-      "Read the system, find where it will break first, and say so plainly — with the reasoning, not just a verdict.",
-    deliverables: [
-      "Written review, ordered by what will hurt soonest",
-      "Concrete fixes, with effort estimates",
-      "A walkthrough call to argue about it",
-    ],
-    /* The nine-part audit on the HPC platform is what this looks like when it
-       runs against a real delivered system. */
-    accent: "systems",
-    subject: "Architecture review",
-    template: "What the system does:\n\nWhat worries you about it:\n\nStack:\n",
   },
 ];
 
