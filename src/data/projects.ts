@@ -249,7 +249,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "A company website the company owns",
     description: [
       "The website of MAK Technology, an AI and HPC infrastructure integrator headquartered in Dubai. I have owned it end to end since late November 2026: page set, copy, design system, build, hosting, security, privacy wording, CI/CD and releases.",
-      "The legacy site had critical security and reliability issues, so I recommended replacing it instead of repairing it, and cut the original 36-page plan to 15 pages. The CEO approved that plan on 1 December 2026; I built 17.",
+      "The old site was ageing and agency-hosted, so I recommended replacing it instead of repairing it, and cut the original 36-page plan to 15 pages. The CEO approved that plan on 1 December 2026; I built 17.",
       "A static Astro site generated from typed data: 17 indexable pages, 7 solution pages from one dynamic route, 60 components and 104 design tokens.",
       "A hash-only Content Security Policy is generated at build time, a header parity test keeps the hosts in step, a secret scanner runs in CI, and a 34-rule content linter keeps prices, unapproved customer names and partnership claims off every page.",
       "All 23 old URLs that search engines knew map to a redirect or a 410 rule, and a test keeps those rules identical on all three hosts.",
@@ -271,9 +271,9 @@ export const PROJECTS: ProjectItem[] = [
       "Python",
     ],
     objective:
-      "The company website sat on an agency server, had critical security and reliability issues, and the company did not control its own web accounts. It needed rebuilding as something fast, accessible and company owned, without losing the search traffic the old site had earned.",
+      "The company website sat on an agency server, was hard to maintain, and the company did not control its own web accounts. It needed rebuilding as something fast, accessible and company owned, without losing the search traffic the old site had earned.",
     strategy: [
-      "Audited the legacy site first and recommended replacing it instead of patching it",
+      "Reviewed the old site first and recommended replacing it instead of patching it",
       "Cut the scope from 36 planned pages to 15, then built 17, and took decisions to the CEO in batches",
       "Deployed only from main and only the tested build, with GitLab pipelines sized to stay inside the free CI minutes",
       "Moved both company domains to new DNS on 19 December 2026 with no downtime, after checking that all 19 DNS-only records matched and keeping company mail and device-management records intact",
